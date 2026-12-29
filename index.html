@@ -191,7 +191,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="case-head">
       <div class="bignum">01</div>
       <div>
-        <div class="chips"><span class="chip">Marketing Cloud Engagement</span><span class="chip">MC Next</span><span class="chip">Data Cloud</span><span class="chip">Multi-org</span></div>
+        <div class="chips"><span class="chip">Marketing Cloud Engagement</span><span class="chip">MC Next (beta)</span><span class="chip">Data Cloud</span><span class="chip">Multi-org</span></div>
         <h2>Multi-BU Marketing Cloud Engagement &amp; MC Next architecture</h2>
         <p class="client">Client: an iconic household brand with several business units</p>
       </div>
@@ -204,7 +204,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <div class="card solution">
         <h4>Solution</h4>
-        <p>A centralized <strong>home Salesforce org running Data Cloud and a Marketing Cloud Next org</strong>, connected to the five business-unit orgs as companion orgs. Data Cloud's identity resolution builds a unified individual for each customer. MC Next works directly on those profiles in the home org, and both MCE orgs connect to the home org for segments and activation. Each MCE instance's EID lands in <strong>its own Data Cloud data space</strong>, so each brand's data and segments stay separate.</p>
+        <p>A centralized <strong>home Salesforce org running Data Cloud and a Marketing Cloud Next org</strong>, connected to the five business-unit orgs as companion orgs. Data Cloud's identity resolution builds a unified individual for each customer. MC Next works directly on those profiles in the home org. Both MCE orgs connect to the home org for segments and activation. MC Next was in active beta at the time, so we built this in conjunction with the Salesforce product manager. Each MCE instance's EID lands in <strong>its own Data Cloud data space</strong>, so each brand's data and segments stay separate.</p>
         <div class="sub"><b>Sub-problem: the enterprise view</b>The business still needed one master view across both MCE instances. We built a master <strong>Enterprise data space</strong> using <strong>data space filters</strong>, and we built it custom. The documentation for this pattern was incomplete, so rather than fight it we designed the filter logic ourselves.</div>
         <div class="sub"><b>Sub-problem: forms</b>The forms lived in MC Next in the home org. The business unit behind MCE instance 2 didn't want full buy-in to MC Next for real time yet, and we respected that. Its form submissions still had to land in its own core org, so a very simple <strong>Apex callout</strong> posts each one back there through a Named Credential.</div>
       </div>
@@ -244,7 +244,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <text class="s" x="340" y="256">• Enterprise data space (custom filters)</text>
         <rect class="c" x="320" y="284" width="290" height="52" rx="10"/>
         <text class="h mid" x="475" y="306" style="fill:#fff">Marketing Cloud Next</text>
-        <text class="s mid" x="475" y="324" style="fill:#fff">unified profiles · forms</text>
+        <text class="s mid" x="475" y="324" style="fill:#fff">beta · unified profiles · forms</text>
         <rect class="n" x="320" y="348" width="290" height="64" rx="10" style="stroke:#FF895A"/>
         <text class="h mid" x="475" y="372">Form handler</text>
         <text class="s mid" x="475" y="392">Apex callout via Named Credential</text>
@@ -290,7 +290,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="case-head">
       <div class="bignum">02</div>
       <div>
-        <div class="chips"><span class="chip">MC Next</span><span class="chip">Data Cloud</span><span class="chip">Databricks</span><span class="chip">Zero Copy</span><span class="chip">Agentforce</span></div>
+        <div class="chips"><span class="chip">MC Next (beta)</span><span class="chip">Data Cloud</span><span class="chip">Databricks</span><span class="chip">Zero Copy</span><span class="chip">Agentforce</span></div>
         <h2>Marketing Cloud Next connected to Databricks</h2>
         <p class="client">Client: an enterprise brand with a mature Databricks lakehouse</p>
       </div>
@@ -304,7 +304,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <div class="card solution">
         <h4>Solution</h4>
-        <p>An <strong>MC Next org tied directly to Databricks</strong>. Most attributes come in through <strong>Zero Copy</strong> federation, queried live with no ETL and no duplicate copies.</p>
+        <p>An <strong>MC Next org tied directly to Databricks</strong>. MC Next was in active beta at the time, so we worked in conjunction with the Salesforce product manager. Most attributes come in through <strong>Zero Copy</strong> federation, queried live with no ETL and no duplicate copies.</p>
         <p>Product recommendations are still scored outside MC Next, in Databricks, and pulled in with Zero Copy <strong>accelerated cache</strong> so personalization stays fast at send time.</p>
         <p>On top of that, <strong>agentic AI</strong> handles segment drafting and campaign build work that used to take manual hours.</p>
       </div>
@@ -321,7 +321,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <svg class="diagram" viewBox="0 0 1000 460" role="img" aria-label="Databricks Delta tables and a recommendation model feed Data Cloud in an MC Next org through Zero Copy and an accelerated cache. Unified segments drive MC Next flows and personalized email. Agentforce reasons over the unified data.">
         <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#323B52"/></marker></defs>
         <rect class="r" x="16" y="16" width="280" height="428" rx="16"/><text class="rl mid" x="156" y="44">DATABRICKS LAKEHOUSE</text>
-        <rect class="r" x="356" y="16" width="300" height="428" rx="16"/><text class="rl mid" x="506" y="44">MC NEXT ORG · DATA CLOUD</text>
+        <rect class="r" x="356" y="16" width="300" height="428" rx="16"/><text class="rl mid" x="506" y="44">MC NEXT ORG (BETA) · DATA CLOUD</text>
         <rect class="r" x="716" y="16" width="268" height="428" rx="16"/><text class="rl mid" x="850" y="44">ACTIVATION &amp; AI</text>
         <!-- databricks -->
         <rect class="n" x="36" y="64" width="240" height="80" rx="10"/><text class="h mid" x="156" y="90">Delta tables</text><text class="s mid" x="156" y="110">orders · units purchased</text><text class="s mid" x="156" y="128">+20 customer attributes</text>
@@ -381,7 +381,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <div class="card solution">
         <h4>Solution</h4>
-        <p>Run MCE <strong>headless</strong>. The <strong>MCE MCP server plus custom Claude skills</strong> (brand voice, modular templates, QA checks) let the team brief an email in plain English and have it built directly in Content Builder.</p>
+        <p>Run MCE <strong>headless</strong>. The <strong>MCE MCP server plus custom Claude skills</strong> (brand voice, modular templates, QA checks) let the team brief an email in plain English and have it built directly in Content Builder. The MCP server was an earlier version of what became the GA MCE MCP server, so we had to add to it and customize it.</p>
         <p>For audiences, a <strong>Databricks Python job</strong> turns a prompt into governed SQL, builds the audience in the lakehouse, and pushes it into MCE Data Extensions in a secure environment, <strong>without ever downloading an audience file</strong>.</p>
       </div>
     </div>
@@ -401,7 +401,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <!-- lane A -->
         <rect class="n" x="36" y="72" width="170" height="116" rx="10"/><text class="h mid" x="121" y="118">Marketer</text><text class="s mid" x="121" y="140">brief in plain English</text>
         <rect class="k" x="266" y="72" width="220" height="116" rx="10"/><text class="h mid" x="376" y="106" style="fill:#fff">Claude + custom skills</text><text class="s mid" x="376" y="130" style="fill:#D9EEF2">brand voice · modular templates</text><text class="s mid" x="376" y="150" style="fill:#D9EEF2">QA &amp; accessibility checks</text>
-        <rect class="t" x="546" y="72" width="180" height="116" rx="10"/><text class="h mid" x="636" y="114">MCE MCP server</text><text class="s mid" x="636" y="136">content · assets · DEs</text><text class="s mid" x="636" y="154">as tools</text>
+        <rect class="t" x="546" y="72" width="180" height="116" rx="10"/><text class="h mid" x="636" y="114">MCE MCP server</text><text class="s mid" x="636" y="136">pre-GA version,</text><text class="s mid" x="636" y="154">extended &amp; customized</text>
         <rect class="n" x="786" y="72" width="178" height="116" rx="10"/><text class="h mid" x="875" y="106">Marketing Cloud</text><text class="h mid" x="875" y="124">Engagement</text><text class="s mid" x="875" y="146">Content Builder</text><text class="s mid" x="875" y="164">Journey Builder</text>
         <!-- lane B -->
         <rect class="n" x="36" y="300" width="170" height="116" rx="10"/><text class="h mid" x="121" y="340">Audience prompt</text><text class="s mid" x="121" y="362">“lapsed buyers,</text><text class="s mid" x="121" y="378">2+ orders, last 90 days”</text>
@@ -432,7 +432,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <li>The audience is pushed server-to-server into an MCE Data Extension over the REST API. No files are downloaded.</li>
       </ol>
     </figure>
-    <div class="stack"><small>Stack</small><span class="chip">Marketing Cloud Engagement</span><span class="chip">MCE MCP server</span><span class="chip">Claude custom skills</span><span class="chip">Databricks Jobs</span><span class="chip">Python</span><span class="chip">Unity Catalog</span><span class="chip">MCE REST API</span></div>
+    <div class="stack"><small>Stack</small><span class="chip">Marketing Cloud Engagement</span><span class="chip">MCE MCP server (pre-GA, customized)</span><span class="chip">Claude custom skills</span><span class="chip">Databricks Jobs</span><span class="chip">Python</span><span class="chip">Unity Catalog</span><span class="chip">MCE REST API</span></div>
   </div>
 </section>
 
