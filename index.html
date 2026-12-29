@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mondy Rhyne · Marketing Cloud Architecture Portfolio</title>
+<meta name="description" content="Four Salesforce Marketing Cloud, Data Cloud, Databricks and Agentforce architectures: problem, solution and outcomes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1D2230; --navy:#323B52; --teal:#61C8D1; --teal-2:#9CDDE2; --teal-3:#C6E6EC; --teal-4:#D9EEF2; --mist:#F2FDFF;
+  --coral:#FF895A; --coral-2:#FFC8B2; --sun:#FFEC40; --pink:#FF5A95; --mint:#34DA9E;
+  --muted:#5A6378; --line:#DCE7EA;
+  --serif:"Lora",Georgia,serif; --sans:"Montserrat",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(29,34,48,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:600;letter-spacing:.2px}
+.mark{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-2));display:grid;place-items:center;color:var(--ink);font-weight:700;font-size:13px}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{color:#C9D3DD;text-decoration:none;font-size:14px;font-weight:500}
+nav ul a:hover{color:var(--teal)}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:96px 0 0}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--teal)}
+.hero .eyebrow::before{content:"";width:28px;height:2px;background:var(--coral)}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,5.4vw,66px);line-height:1.08;margin:22px 0 22px;max-width:900px;letter-spacing:-.5px}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.hero p.lede{font-size:19px;color:#C9D3DD;max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:64px;background:rgba(255,255,255,.08);border-radius:16px 16px 0 0;overflow:hidden}
+.stat{background:var(--navy);padding:28px 26px}
+.stat b{display:block;font-family:var(--serif);font-weight:500;font-size:40px;line-height:1;color:#fff}
+.stat span{display:block;margin-top:10px;font-size:14px;color:#C9D3DD}
+.stat:nth-child(1) b{color:var(--teal)} .stat:nth-child(2) b{color:var(--coral)} .stat:nth-child(3) b{color:var(--sun)} .stat:nth-child(4) b{color:var(--mint)}
+.wave{position:absolute;right:-120px;top:-60px;width:720px;opacity:.16;pointer-events:none}
+
+/* index */
+.index{background:var(--mist);padding:72px 0 80px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--navy)}
+.index h2,.approach h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.4vw,42px);margin:10px 0 36px;line-height:1.15}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;text-decoration:none;display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s;border-top:4px solid var(--c)}
+.tile:hover{transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(29,34,48,.35)}
+.tile .num{font-family:var(--serif);font-size:15px;color:var(--muted)}
+.tile h3{font-size:17px;line-height:1.35;font-weight:600}
+.tile p{font-size:14px;color:var(--muted)}
+.tile .go{margin-top:auto;font-size:13px;font-weight:600;color:var(--navy)}
+
+/* case */
+.case{padding:96px 0;border-bottom:1px solid var(--line)}
+.case:nth-of-type(even){background:linear-gradient(180deg,#fff, var(--mist))}
+.case-head{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:start}
+.bignum{font-family:var(--serif);font-size:84px;line-height:.9;color:var(--c);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--teal-4);color:var(--ink)}
+.case h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.2vw,40px);line-height:1.15;max-width:860px}
+.client{margin-top:10px;color:var(--muted);font-size:15px}
+.ps{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:44px 0 28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 30px}
+.card h4{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.card h4::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.card.problem{--dot:var(--coral)} .card.solution{--dot:var(--teal)}
+.card p+p{margin-top:12px}
+.card ul{margin:12px 0 0 18px} .card li{margin:6px 0}
+.sub{margin-top:16px;padding:16px 18px;background:var(--mist);border-left:3px solid var(--c);border-radius:0 10px 10px 0;font-size:15px}
+.sub b{display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:36px}
+.out{border-radius:14px;padding:22px 24px;background:var(--ink);color:#fff}
+.out b{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1;display:block;color:var(--c2,var(--teal))}
+.out span{display:block;margin-top:8px;font-size:14px;color:#C9D3DD}
+figure{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 28px 24px;box-shadow:0 30px 60px -40px rgba(29,34,48,.35)}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+figcaption strong{font-size:13px;letter-spacing:1.6px;text-transform:uppercase}
+figcaption span{font-size:13px;color:var(--muted)}
+.diagram{width:100%;height:auto;display:block}
+.legend{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 28px;margin-top:22px;padding-top:20px;border-top:1px dashed var(--line);counter-reset:l}
+.legend li{counter-increment:l;font-size:14px;color:var(--navy);display:flex;gap:10px;align-items:flex-start}
+.legend li::before{content:counter(l);flex:none;width:22px;height:22px;border-radius:50%;background:var(--coral);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+
+/* svg */
+.diagram text{font-family:var(--sans)}
+.diagram .r{fill:var(--mist);stroke:var(--teal-3);stroke-width:1.5}
+.diagram .n{fill:#fff;stroke:var(--teal-2);stroke-width:1.5}
+.diagram .t{fill:var(--teal-4);stroke:var(--teal);stroke-width:1.5}
+.diagram .k{fill:var(--ink)}
+.diagram .c{fill:var(--coral)}
+.diagram .rl{font-size:11px;font-weight:700;letter-spacing:1.4px;fill:var(--navy)}
+.diagram .h{font-size:14px;font-weight:700;fill:var(--ink)}
+.diagram .s{font-size:12px;fill:var(--navy)}
+.diagram .w{fill:#fff}
+.diagram .a{fill:none;stroke:var(--navy);stroke-width:1.6}
+.diagram .ad{fill:none;stroke:var(--navy);stroke-width:1.6;stroke-dasharray:5 4}
+.diagram .b circle{fill:var(--coral)}
+.diagram .b text{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle}
+.diagram .mid{text-anchor:middle}
+.stack{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stack small{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.stack .chip{background:#fff;border:1px solid var(--line)}
+
+/* approach */
+.approach{background:var(--ink);color:#fff;padding:88px 0}
+.approach .kicker{color:var(--teal)}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pr{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:28px}
+.pr h3{font-family:var(--serif);font-weight:500;font-size:22px;margin-bottom:10px}
+.pr p{color:#C9D3DD;font-size:15px}
+.pr i{display:block;width:36px;height:4px;border-radius:2px;margin-bottom:18px;background:var(--c)}
+footer{background:#151925;color:#8C97A8;font-size:13px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  .stats,.tiles{grid-template-columns:repeat(2,1fr)}
+  .principles,.outcomes{grid-template-columns:1fr}
+  nav ul{display:none}
+}
+@media (max-width:680px){
+  .ps{grid-template-columns:1fr}
+  .case-head{grid-template-columns:1fr;gap:6px}
+  .bignum{font-size:56px}
+  figure{padding:16px;overflow-x:auto}
+  .diagram{min-width:720px}
+  .stats,.tiles{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">MR</span>Mondy Rhyne</a>
+    <ul>
+      <li><a href="#multi-bu">Multi-BU</a></li>
+      <li><a href="#databricks">MC Next + Databricks</a></li>
+      <li><a href="#headless">Headless MCE</a></li>
+      <li><a href="#loyalty">Loyalty Agent</a></li>
+      <li><a href="#approach">Approach</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="wave" viewBox="0 0 600 400" aria-hidden="true">
+    <path d="M0 220 C 100 140, 200 300, 300 220 S 500 140, 600 220" fill="none" stroke="#61C8D1" stroke-width="3"/>
+    <path d="M0 260 C 100 180, 200 340, 300 260 S 500 180, 600 260" fill="none" stroke="#61C8D1" stroke-width="3"/>
+    <path d="M0 300 C 100 220, 200 380, 300 300 S 500 220, 600 300" fill="none" stroke="#FF895A" stroke-width="3"/>
+    <circle cx="470" cy="110" r="54" fill="none" stroke="#FFEC40" stroke-width="3"/>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow">Architecture portfolio · prepared for Coastal Cloud</span>
+    <h1>Marketing Cloud architecture that turns scattered data into <em>one customer</em>, and hours into minutes.</h1>
+    <p class="lede">Four engagements across Marketing Cloud Engagement, Marketing Cloud Next, Data Cloud, Databricks and Agentforce. Each one covers the problem, the architecture and what changed.</p>
+    <div class="stats">
+      <div class="stat"><b>7 → 1</b><span>orgs unified into a single customer view</span></div>
+      <div class="stat"><b>80%</b><span>faster email creation with Claude + the MCE MCP server</span></div>
+      <div class="stat"><b>$10K+</b><span>a month in agency savings</span></div>
+      <div class="stat"><b>~50 hrs</b><span>saved with agentic AI on MC Next</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="index" id="work">
+  <div class="wrap">
+    <div class="kicker">Selected work</div>
+    <h2>Four architectures, four different starting points.</h2>
+    <div class="tiles">
+      <a class="tile" href="#multi-bu" style="--c:var(--coral)"><span class="num">01</span><h3>Multi-BU Marketing Cloud Engagement + MC Next</h3><p>Iconic household brand · 5 Salesforce orgs, 2 MCE orgs, one golden record.</p><span class="go">View architecture →</span></a>
+      <a class="tile" href="#databricks" style="--c:var(--teal)"><span class="num">02</span><h3>MC Next on Databricks with Zero Copy</h3><p>Lakehouse data activated without ETL, plus agentic AI.</p><span class="go">View architecture →</span></a>
+      <a class="tile" href="#headless" style="--c:var(--pink)"><span class="num">03</span><h3>Headless MCE with Claude + MCP</h3><p>80% faster email builds and prompt-built audiences from Databricks.</p><span class="go">View architecture →</span></a>
+      <a class="tile" href="#loyalty" style="--c:var(--mint)"><span class="num">04</span><h3>Agentforce Loyalty Agent</h3><p>Major oil &amp; gas brand · per-station daily promotions, answered in the app.</p><span class="go">View architecture →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 ============ -->
+<section class="case" id="multi-bu" style="--c:var(--coral)">
+  <div class="wrap">
+    <div class="case-head">
+      <div class="bignum">01</div>
+      <div>
+        <div class="chips"><span class="chip">Marketing Cloud Engagement</span><span class="chip">MC Next</span><span class="chip">Data Cloud</span><span class="chip">Multi-org</span></div>
+        <h2>Multi-BU Marketing Cloud Engagement &amp; MC Next architecture</h2>
+        <p class="client">Client: an iconic household brand with several business units</p>
+      </div>
+    </div>
+
+    <div class="ps">
+      <div class="card problem">
+        <h4>Problem</h4>
+        <p>Five Salesforce orgs and two Marketing Cloud Engagement orgs, each holding part of the picture. The business wanted <strong>one source of truth for who their customer was</strong>, across every brand and business unit.</p>
+        <p>Without it, the same person showed up as several contacts, segments overlapped, and no one could see the whole relationship.</p>
+      </div>
+      <div class="card solution">
+        <h4>Solution</h4>
+        <p>A centralized <strong>home Salesforce org running Data Cloud</strong>, connected to the five business-unit orgs as companion orgs. Data Cloud's identity resolution builds a unified individual for each customer, and both MCE orgs connect to the home org for segments and activation.</p>
+        <div class="sub"><b>Sub-problem: forms</b>How does a form filled out on the home side land in the right CRM? With a very simple <strong>Apex callout</strong>: the home org receives the submission and posts it to the owning BU org through a Named Credential.</div>
+      </div>
+    </div>
+
+    <div class="outcomes" style="--c2:var(--coral)">
+      <div class="out"><b>7 → 1</b><span>orgs feeding one unified customer profile</span></div>
+      <div class="out"><b>1</b><span>golden record per customer, shared by every BU</span></div>
+      <div class="out"><b>Simple</b><span>form routing: a single Apex callout, no middleware</span></div>
+    </div>
+
+    <figure>
+      <figcaption><strong>Architecture</strong><span>Hub-and-spoke: companion orgs → home org with Data Cloud → MCE</span></figcaption>
+      <svg class="diagram" viewBox="0 0 960 460" role="img" aria-label="Five companion Salesforce orgs feed Data Cloud in a home org, which activates segments to two Marketing Cloud Engagement orgs. A web form posts to an Apex handler in the home org, which calls out to the owning business-unit org.">
+        <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#323B52"/></marker></defs>
+        <!-- regions -->
+        <rect class="r" x="16" y="16" width="224" height="428" rx="16"/><text class="rl mid" x="128" y="44">COMPANION ORGS · 5 BUs</text>
+        <rect class="r" x="300" y="16" width="330" height="428" rx="16"/><text class="rl mid" x="465" y="44">HOME ORG · SOURCE OF TRUTH</text>
+        <rect class="r" x="690" y="16" width="254" height="428" rx="16"/><text class="rl mid" x="817" y="44">MARKETING CLOUD ENGAGEMENT</text>
+        <!-- companions -->
+        <g>
+          <rect class="n" x="36" y="64" width="184" height="56" rx="10"/><text class="h mid" x="128" y="88">BU Org 1</text><text class="s mid" x="128" y="106">Sales &amp; Service Cloud</text>
+          <rect class="n" x="36" y="136" width="184" height="56" rx="10"/><text class="h mid" x="128" y="160">BU Org 2</text><text class="s mid" x="128" y="178">Sales &amp; Service Cloud</text>
+          <rect class="n" x="36" y="208" width="184" height="56" rx="10"/><text class="h mid" x="128" y="232">BU Org 3</text><text class="s mid" x="128" y="250">Sales &amp; Service Cloud</text>
+          <rect class="n" x="36" y="280" width="184" height="56" rx="10"/><text class="h mid" x="128" y="304">BU Org 4</text><text class="s mid" x="128" y="322">Sales &amp; Service Cloud</text>
+          <rect class="n" x="36" y="352" width="184" height="56" rx="10"/><text class="h mid" x="128" y="376">BU Org 5</text><text class="s mid" x="128" y="394">Sales &amp; Service Cloud</text>
+        </g>
+        <!-- home -->
+        <rect class="k" x="320" y="60" width="290" height="48" rx="10"/><text class="h w mid" x="465" y="89" style="fill:#fff">Salesforce Home Org</text>
+        <rect class="t" x="320" y="124" width="290" height="196" rx="10"/>
+        <text class="h mid" x="465" y="150">Data Cloud</text>
+        <text class="s" x="340" y="178">• CRM connectors ×5 → data streams</text>
+        <text class="s" x="340" y="204">• Identity resolution rules</text>
+        <text class="s" x="340" y="230">• Unified Individual (golden record)</text>
+        <text class="s" x="340" y="256">• Calculated insights &amp; segments</text>
+        <text class="s" x="340" y="282">• MCE engagement data ingested</text>
+        <rect class="n" x="320" y="340" width="290" height="72" rx="10" style="stroke:#FF895A"/>
+        <text class="h mid" x="465" y="366">Form handler</text>
+        <text class="s mid" x="465" y="386">Apex REST + Named Credential callout</text>
+        <!-- MCE -->
+        <rect class="n" x="710" y="84" width="214" height="64" rx="10"/><text class="h mid" x="817" y="112">MCE Org A</text><text class="s mid" x="817" y="130">brand journeys &amp; sends</text>
+        <rect class="n" x="710" y="176" width="214" height="64" rx="10"/><text class="h mid" x="817" y="204">MCE Org B</text><text class="s mid" x="817" y="222">brand journeys &amp; sends</text>
+        <rect class="n" x="710" y="348" width="214" height="56" rx="10" style="stroke:#FF895A"/><text class="h mid" x="817" y="372">Web form</text><text class="s mid" x="817" y="390">brand site · CloudPage</text>
+        <!-- arrows -->
+        <path class="a" marker-end="url(#m1)" d="M220 88 C 272 88, 270 165, 318 165"/>
+        <path class="a" marker-end="url(#m1)" d="M220 160 C 272 160, 270 195, 318 195"/>
+        <path class="a" marker-end="url(#m1)" d="M220 232 C 272 232, 270 225, 318 225"/>
+        <path class="a" marker-end="url(#m1)" d="M220 304 C 272 304, 270 255, 318 255"/>
+        <path class="a" marker-end="url(#m1)" d="M220 370 C 272 370, 270 285, 318 285"/>
+        <path class="a" marker-end="url(#m1)" d="M610 190 C 662 190, 660 116, 708 116"/>
+        <path class="a" marker-end="url(#m1)" d="M610 212 C 662 212, 660 200, 708 200"/>
+        <path class="ad" marker-end="url(#m1)" d="M708 226 C 660 236, 660 282, 612 282"/>
+        <path class="a" marker-end="url(#m1)" d="M708 376 L 612 376"/>
+        <path class="a" marker-end="url(#m1)" d="M320 396 L 222 396" style="stroke:#FF895A"/>
+        <!-- badges -->
+        <g class="b"><circle cx="270" cy="230" r="11"/><text x="270" y="234">1</text></g>
+        <g class="b"><circle cx="660" cy="152" r="11"/><text x="660" y="156">2</text></g>
+        <g class="b"><circle cx="660" cy="258" r="11"/><text x="660" y="262">3</text></g>
+        <g class="b"><circle cx="660" cy="376" r="11"/><text x="660" y="380">4</text></g>
+        <g class="b"><circle cx="271" cy="396" r="11"/><text x="271" y="400">5</text></g>
+      </svg>
+      <ol class="legend">
+        <li>Each BU org streams accounts, contacts and cases into Data Cloud through the CRM connector.</li>
+        <li>Unified segments are activated from the home org to both MCE orgs.</li>
+        <li>Email engagement flows back into Data Cloud, so the profile stays complete.</li>
+        <li>Forms on the brand site or CloudPages post to an Apex REST handler in the home org.</li>
+        <li>The handler makes a simple Apex callout that creates the lead or contact in the owning BU org.</li>
+      </ol>
+    </figure>
+    <div class="stack"><small>Stack</small><span class="chip">Data Cloud</span><span class="chip">Identity Resolution</span><span class="chip">CRM Connector</span><span class="chip">Marketing Cloud Engagement</span><span class="chip">MC Connect</span><span class="chip">Apex REST</span><span class="chip">Named Credentials</span></div>
+  </div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section class="case" id="databricks" style="--c:var(--teal)">
+  <div class="wrap">
+    <div class="case-head">
+      <div class="bignum">02</div>
+      <div>
+        <div class="chips"><span class="chip">MC Next</span><span class="chip">Data Cloud</span><span class="chip">Databricks</span><span class="chip">Zero Copy</span><span class="chip">Agentforce</span></div>
+        <h2>Marketing Cloud Next, wired to Databricks</h2>
+        <p class="client">Client: an enterprise brand with a mature Databricks lakehouse</p>
+      </div>
+    </div>
+
+    <div class="ps">
+      <div class="card problem">
+        <h4>Problem</h4>
+        <p>Databricks held a large amount of valuable data: <strong>product recommendations, number of products ordered, and 20+ other data points</strong>. None of it was being used in marketing.</p>
+        <p>Every attempt to use it meant custom pipelines and <strong>niche agency developer hours</strong>, which were slow and expensive.</p>
+      </div>
+      <div class="card solution">
+        <h4>Solution</h4>
+        <p>An <strong>MC Next org tied directly to Databricks</strong>. Most attributes come in through <strong>Zero Copy</strong> federation, queried live with no ETL and no duplicate copies.</p>
+        <p>Product recommendations are still scored outside MC Next, in Databricks, and pulled in with Zero Copy <strong>accelerated cache</strong> so personalization stays fast at send time.</p>
+        <p>On top of that, <strong>agentic AI</strong> handles segment drafting and campaign build work that used to take manual hours.</p>
+      </div>
+    </div>
+
+    <div class="outcomes" style="--c2:var(--teal)">
+      <div class="out"><b>20+</b><span>lakehouse data points activated for marketing</span></div>
+      <div class="out"><b>~50 hrs</b><span>saved with agentic AI</span></div>
+      <div class="out"><b>0</b><span>ETL pipelines: Zero Copy instead of data movement</span></div>
+    </div>
+
+    <figure>
+      <figcaption><strong>Architecture</strong><span>Lakehouse stays the system of record, and MC Next reads it in place</span></figcaption>
+      <svg class="diagram" viewBox="0 0 1000 460" role="img" aria-label="Databricks Delta tables and a recommendation model feed Data Cloud in an MC Next org through Zero Copy and an accelerated cache. Unified segments drive MC Next flows and personalized email. Agentforce reasons over the unified data.">
+        <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#323B52"/></marker></defs>
+        <rect class="r" x="16" y="16" width="280" height="428" rx="16"/><text class="rl mid" x="156" y="44">DATABRICKS LAKEHOUSE</text>
+        <rect class="r" x="356" y="16" width="300" height="428" rx="16"/><text class="rl mid" x="506" y="44">MC NEXT ORG · DATA CLOUD</text>
+        <rect class="r" x="716" y="16" width="268" height="428" rx="16"/><text class="rl mid" x="850" y="44">ACTIVATION &amp; AI</text>
+        <!-- databricks -->
+        <rect class="n" x="36" y="64" width="240" height="80" rx="10"/><text class="h mid" x="156" y="90">Delta tables</text><text class="s mid" x="156" y="110">orders · units purchased</text><text class="s mid" x="156" y="128">+20 customer attributes</text>
+        <rect class="n" x="36" y="164" width="240" height="80" rx="10"/><text class="h mid" x="156" y="190">Recommendation model</text><text class="s mid" x="156" y="210">scored in Databricks</text><text class="s mid" x="156" y="228">product recs per customer</text>
+        <rect class="n" x="36" y="264" width="240" height="64" rx="10"/><text class="h mid" x="156" y="292">SQL Warehouse</text><text class="s mid" x="156" y="310">Zero Copy query endpoint</text>
+        <rect class="n" x="36" y="348" width="240" height="64" rx="10"/><text class="h mid" x="156" y="376">Unity Catalog</text><text class="s mid" x="156" y="394">governance &amp; access</text>
+        <!-- data cloud -->
+        <rect class="k" x="376" y="64" width="260" height="48" rx="10"/><text class="h mid" x="506" y="93" style="fill:#fff">Data Cloud</text>
+        <rect class="t" x="376" y="128" width="260" height="72" rx="10"/><text class="h mid" x="506" y="156">Federated data (Zero Copy)</text><text class="s mid" x="506" y="176">live query · no ETL · no copies</text>
+        <rect class="t" x="376" y="216" width="260" height="72" rx="10"/><text class="h mid" x="506" y="244">Accelerated cache</text><text class="s mid" x="506" y="264">product recs, refreshed on schedule</text>
+        <rect class="n" x="376" y="304" width="260" height="108" rx="10"/><text class="h mid" x="506" y="332">Unified profile</text><text class="s mid" x="506" y="354">identity resolution</text><text class="s mid" x="506" y="372">calculated insights</text><text class="s mid" x="506" y="390">segments on lakehouse data</text>
+        <!-- activation -->
+        <rect class="c" x="736" y="64" width="228" height="96" rx="10"/><text class="h mid" x="850" y="94" style="fill:#fff">Agentforce</text><text class="s mid" x="850" y="116" style="fill:#fff">segment &amp; content agents</text><text class="s mid" x="850" y="136" style="fill:#fff">~50 hrs of build work saved</text>
+        <rect class="n" x="736" y="196" width="228" height="72" rx="10"/><text class="h mid" x="850" y="224">MC Next flows</text><text class="s mid" x="850" y="244">triggered &amp; batch journeys</text>
+        <rect class="n" x="736" y="296" width="228" height="72" rx="10"/><text class="h mid" x="850" y="324">Personalized email</text><text class="s mid" x="850" y="344">recommendation blocks</text>
+        <!-- arrows -->
+        <path class="a" marker-end="url(#m2)" d="M276 104 C 326 104, 326 164, 374 164"/>
+        <path class="a" marker-end="url(#m2)" d="M276 296 C 330 296, 322 176, 374 176" />
+        <path class="a" marker-end="url(#m2)" d="M276 204 C 326 204, 326 252, 374 252"/>
+        <path class="a" marker-end="url(#m2)" d="M636 350 C 690 350, 684 232, 734 232"/>
+        <path class="a" marker-end="url(#m2)" d="M636 366 C 690 366, 684 332, 734 332"/>
+        <path class="ad" marker-end="url(#m2)" d="M734 110 C 690 110, 686 88, 638 88"/>
+        <path class="a" marker-end="url(#m2)" d="M850 160 L 850 194"/>
+        <g class="b"><circle cx="326" cy="134" r="11"/><text x="326" y="138">1</text></g>
+        <g class="b"><circle cx="326" cy="228" r="11"/><text x="326" y="232">2</text></g>
+        <g class="b"><circle cx="686" cy="292" r="11"/><text x="686" y="296">3</text></g>
+        <g class="b"><circle cx="688" cy="98" r="11"/><text x="688" y="102">4</text></g>
+      </svg>
+      <ol class="legend">
+        <li>Order history, units purchased and 20+ attributes are federated into Data Cloud through Zero Copy, served by a Databricks SQL Warehouse.</li>
+        <li>Product recommendations, scored in Databricks, come in through Zero Copy with an accelerated cache for fast send-time lookups.</li>
+        <li>Unified segments and recommendations drive MC Next flows and personalized email blocks.</li>
+        <li>Agentforce reasons over the unified data to draft segments, briefs and content, replacing manual agency build hours.</li>
+      </ol>
+    </figure>
+    <div class="stack"><small>Stack</small><span class="chip">MC Next</span><span class="chip">Data Cloud</span><span class="chip">Zero Copy</span><span class="chip">Accelerated cache</span><span class="chip">Databricks SQL Warehouse</span><span class="chip">Unity Catalog</span><span class="chip">Agentforce</span></div>
+  </div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section class="case" id="headless" style="--c:var(--pink)">
+  <div class="wrap">
+    <div class="case-head">
+      <div class="bignum">03</div>
+      <div>
+        <div class="chips"><span class="chip">Marketing Cloud Engagement</span><span class="chip">MCP</span><span class="chip">Claude skills</span><span class="chip">Databricks</span><span class="chip">Python</span></div>
+        <h2>MCE, headless: Claude + the MCE MCP server</h2>
+        <p class="client">Client: a brand committed to Marketing Cloud Engagement with no plans to move to MC Next</p>
+      </div>
+    </div>
+
+    <div class="ps">
+      <div class="card problem">
+        <h4>Problem</h4>
+        <p>The team had no desire to migrate to MC Next, but still wanted modern AI speed on the platform they already ran. Email production leaned on an agency, so it was slow and costly.</p>
+        <p>Audiences lived in Databricks. Getting them into MCE meant exporting and downloading audience files, which was manual and hard to secure.</p>
+      </div>
+      <div class="card solution">
+        <h4>Solution</h4>
+        <p>Run MCE <strong>headless</strong>. The <strong>MCE MCP server plus custom Claude skills</strong> (brand voice, modular templates, QA checks) let the team brief an email in plain English and have it built directly in Content Builder.</p>
+        <p>For audiences, a <strong>Databricks Python job</strong> turns a prompt into governed SQL, builds the audience in the lakehouse, and pushes it into MCE Data Extensions in a secure environment, <strong>without ever downloading an audience file</strong>.</p>
+      </div>
+    </div>
+
+    <div class="outcomes" style="--c2:var(--pink)">
+      <div class="out"><b>80%</b><span>reduction in email creation time</span></div>
+      <div class="out"><b>$10K+</b><span>a month in agency savings</span></div>
+      <div class="out"><b>0</b><span>audience files downloaded: server-to-server only</span></div>
+    </div>
+
+    <figure>
+      <figcaption><strong>Architecture</strong><span>Two lanes: content creation and audience creation, both driven by prompts</span></figcaption>
+      <svg class="diagram" viewBox="0 0 1000 470" role="img" aria-label="Lane one: a marketer briefs Claude with custom skills, which uses the MCE MCP server to build content in Marketing Cloud Engagement. Lane two: an audience prompt runs a Databricks Python job that builds an audience table and pushes it securely into an MCE data extension.">
+        <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#323B52"/></marker></defs>
+        <rect class="r" x="16" y="16" width="968" height="204" rx="16"/><text class="rl" x="36" y="44">LANE A · EMAIL CREATION</text>
+        <rect class="r" x="16" y="244" width="968" height="210" rx="16"/><text class="rl" x="36" y="272">LANE B · AUDIENCES, PROMPT TO DATA EXTENSION</text>
+        <!-- lane A -->
+        <rect class="n" x="36" y="72" width="170" height="116" rx="10"/><text class="h mid" x="121" y="118">Marketer</text><text class="s mid" x="121" y="140">brief in plain English</text>
+        <rect class="k" x="266" y="72" width="220" height="116" rx="10"/><text class="h mid" x="376" y="106" style="fill:#fff">Claude + custom skills</text><text class="s mid" x="376" y="130" style="fill:#D9EEF2">brand voice · modular templates</text><text class="s mid" x="376" y="150" style="fill:#D9EEF2">QA &amp; accessibility checks</text>
+        <rect class="t" x="546" y="72" width="180" height="116" rx="10"/><text class="h mid" x="636" y="114">MCE MCP server</text><text class="s mid" x="636" y="136">content · assets · DEs</text><text class="s mid" x="636" y="154">as tools</text>
+        <rect class="n" x="786" y="72" width="178" height="116" rx="10"/><text class="h mid" x="875" y="106">Marketing Cloud</text><text class="h mid" x="875" y="124">Engagement</text><text class="s mid" x="875" y="146">Content Builder</text><text class="s mid" x="875" y="164">Journey Builder</text>
+        <!-- lane B -->
+        <rect class="n" x="36" y="300" width="170" height="116" rx="10"/><text class="h mid" x="121" y="340">Audience prompt</text><text class="s mid" x="121" y="362">“lapsed buyers,</text><text class="s mid" x="121" y="378">2+ orders, last 90 days”</text>
+        <rect class="k" x="266" y="300" width="220" height="116" rx="10"/><text class="h mid" x="376" y="334" style="fill:#fff">Databricks Python job</text><text class="s mid" x="376" y="358" style="fill:#D9EEF2">prompt → governed SQL</text><text class="s mid" x="376" y="378" style="fill:#D9EEF2">Unity Catalog permissions</text>
+        <rect class="t" x="546" y="300" width="180" height="116" rx="10"/><text class="h mid" x="636" y="342">Audience table</text><text class="s mid" x="636" y="364">Delta · stays in</text><text class="s mid" x="636" y="380">the lakehouse</text>
+        <rect class="n" x="786" y="300" width="178" height="116" rx="10"/><text class="h mid" x="875" y="334">MCE Data Extension</text><text class="s mid" x="875" y="358">REST API · OAuth</text><text class="s mid" x="875" y="378">→ journey entry</text>
+        <!-- arrows -->
+        <path class="a" marker-end="url(#m3)" d="M206 130 L 264 130"/>
+        <path class="a" marker-end="url(#m3)" d="M486 130 L 544 130"/>
+        <path class="a" marker-end="url(#m3)" d="M726 130 L 784 130"/>
+        <path class="a" marker-end="url(#m3)" d="M206 358 L 264 358"/>
+        <path class="a" marker-end="url(#m3)" d="M486 358 L 544 358"/>
+        <path class="a" marker-end="url(#m3)" d="M726 358 L 784 358" style="stroke:#FF5A95;stroke-width:2.2"/>
+        <g class="b"><circle cx="235" cy="110" r="11"/><text x="235" y="114">1</text></g>
+        <g class="b"><circle cx="515" cy="110" r="11"/><text x="515" y="114">2</text></g>
+        <g class="b"><circle cx="755" cy="110" r="11"/><text x="755" y="114">3</text></g>
+        <g class="b"><circle cx="235" cy="338" r="11"/><text x="235" y="342">4</text></g>
+        <g class="b"><circle cx="515" cy="338" r="11"/><text x="515" y="342">5</text></g>
+        <g class="b"><circle cx="755" cy="338" r="11"/><text x="755" y="342">6</text></g>
+        <text class="s mid" x="755" y="440" style="font-weight:600;fill:#FF5A95">no file downloads</text>
+      </svg>
+      <ol class="legend">
+        <li>A marketer briefs the email in plain English.</li>
+        <li>Custom Claude skills apply brand voice, pick modular templates and run QA, then call the MCE MCP server.</li>
+        <li>The MCP server builds the email, assets and data extensions directly in MCE, ready for review.</li>
+        <li>An audience request is written as a prompt instead of a ticket.</li>
+        <li>A Databricks Python job converts it to governed SQL and writes the audience to a Delta table.</li>
+        <li>The audience is pushed server-to-server into an MCE Data Extension over the REST API. No files are downloaded.</li>
+      </ol>
+    </figure>
+    <div class="stack"><small>Stack</small><span class="chip">Marketing Cloud Engagement</span><span class="chip">MCE MCP server</span><span class="chip">Claude custom skills</span><span class="chip">Databricks Jobs</span><span class="chip">Python</span><span class="chip">Unity Catalog</span><span class="chip">MCE REST API</span></div>
+  </div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section class="case" id="loyalty" style="--c:var(--mint)">
+  <div class="wrap">
+    <div class="case-head">
+      <div class="bignum">04</div>
+      <div>
+        <div class="chips"><span class="chip">Agentforce</span><span class="chip">Loyalty Management</span><span class="chip">Messaging for In-App</span><span class="chip">Flow</span></div>
+        <h2>Agentforce loyalty agent for station-level promotions</h2>
+        <p class="client">Client: a major oil &amp; gas brand with a national station network</p>
+      </div>
+    </div>
+
+    <div class="ps">
+      <div class="card problem">
+        <h4>Problem</h4>
+        <p>Promotions ran <strong>daily and were unique to each station</strong>. Customers couldn't easily tell what was live at their station or when it expired, and the loyalty program needed a proper foundation behind it.</p>
+      </div>
+      <div class="card solution">
+        <h4>Solution</h4>
+        <p>An architecture where customers can quickly <strong>ask Agentforce in the app</strong> things like "when does this promotion expire?" The agent looks up the promotions for that station and date, and answers in plain language.</p>
+        <p>We also set up <strong>Salesforce Loyalty Management</strong> (members, tiers, points and vouchers) so the same agent can answer account questions alongside promotions.</p>
+      </div>
+    </div>
+
+    <div class="outcomes" style="--c2:var(--mint)">
+      <div class="out"><b>Per-station</b><span>daily promotions, answerable on demand</span></div>
+      <div class="out"><b>In-app</b><span>self-service through Agentforce</span></div>
+      <div class="out"><b>1 agent</b><span>for promotions and loyalty account questions</span></div>
+    </div>
+
+    <figure>
+      <figcaption><strong>Architecture</strong><span>Mobile app → Agentforce → promotions + Loyalty Management</span></figcaption>
+      <svg class="diagram" viewBox="0 0 1000 460" role="img" aria-label="A customer asks a question in the mobile app. An Agentforce service agent routes it to promotion or loyalty topics, runs a flow to look up station promotions and an action to read the loyalty member record, then answers in the app. A daily feed loads station-specific promotions.">
+        <defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#323B52"/></marker></defs>
+        <!-- phone -->
+        <rect x="36" y="30" width="214" height="400" rx="30" fill="#1D2230"/>
+        <rect x="48" y="62" width="190" height="340" rx="16" fill="#fff"/>
+        <rect x="118" y="40" width="50" height="8" rx="4" fill="#323B52"/>
+        <text class="rl mid" x="143" y="84">STATION APP</text>
+        <rect x="90" y="100" width="138" height="70" rx="14" fill="#61C8D1"/>
+        <text class="s" x="100" y="122" style="fill:#1D2230">Is the coffee deal at</text>
+        <text class="s" x="100" y="138" style="fill:#1D2230">my station still on?</text>
+        <text class="s" x="100" y="154" style="fill:#1D2230">When does it end?</text>
+        <rect x="58" y="188" width="166" height="108" rx="14" fill="#F2FDFF" stroke="#9CDDE2"/>
+        <text class="s" x="68" y="210">Yes! 2-for-$4 coffee at</text>
+        <text class="s" x="68" y="226">your station runs until</text>
+        <text class="s" x="68" y="242">11:59 PM tonight.</text>
+        <text class="s" x="68" y="262">You have 1,240 points,</text>
+        <text class="s" x="68" y="278">enough for a free wash.</text>
+        <text class="s mid" x="143" y="388" style="font-size:10px;fill:#5A6378">illustrative conversation</text>
+        <!-- agentforce -->
+        <rect class="r" x="306" y="16" width="320" height="428" rx="16"/><text class="rl mid" x="466" y="44">AGENTFORCE</text>
+        <rect class="k" x="326" y="64" width="280" height="70" rx="10"/><text class="h mid" x="466" y="94" style="fill:#fff">Agentforce Service Agent</text><text class="s mid" x="466" y="114" style="fill:#D9EEF2">Messaging for In-App</text>
+        <rect class="t" x="326" y="154" width="280" height="110" rx="10"/><text class="h mid" x="466" y="180">Topics</text><text class="s mid" x="466" y="204">Station promotions</text><text class="s mid" x="466" y="224">Loyalty account</text><text class="s mid" x="466" y="244">Rewards &amp; vouchers</text>
+        <rect class="n" x="326" y="284" width="280" height="140" rx="10"/><text class="h mid" x="466" y="312">Actions</text><text class="s mid" x="466" y="338">Flow: get promotions by</text><text class="s mid" x="466" y="356">station + date + expiry</text><text class="s mid" x="466" y="384">Loyalty member lookup:</text><text class="s mid" x="466" y="402">tier · points · vouchers</text>
+        <!-- data -->
+        <rect class="r" x="686" y="16" width="298" height="428" rx="16"/><text class="rl mid" x="835" y="44">SALESFORCE DATA</text>
+        <rect class="n" x="706" y="64" width="258" height="86" rx="10"/><text class="h mid" x="835" y="92">Daily promotion feed</text><text class="s mid" x="835" y="114">unique per station</text><text class="s mid" x="835" y="132">loaded every morning</text>
+        <rect class="t" x="706" y="178" width="258" height="86" rx="10"/><text class="h mid" x="835" y="206">Promotions &amp; stations</text><text class="s mid" x="835" y="228">start / end dates</text><text class="s mid" x="835" y="246">eligibility rules</text>
+        <rect class="c" x="706" y="292" width="258" height="132" rx="10"/><text class="h mid" x="835" y="324" style="fill:#fff">Loyalty Management</text><text class="s mid" x="835" y="350" style="fill:#fff">members · tiers</text><text class="s mid" x="835" y="370" style="fill:#fff">points ledger</text><text class="s mid" x="835" y="390" style="fill:#fff">vouchers &amp; promotions</text>
+        <!-- arrows -->
+        <path class="a" marker-end="url(#m4)" d="M228 135 C 280 135, 276 99, 324 99"/>
+        <path class="a" marker-end="url(#m4)" d="M466 134 L 466 152"/>
+        <path class="a" marker-end="url(#m4)" d="M466 264 L 466 282"/>
+        <path class="a" marker-end="url(#m4)" d="M835 150 L 835 176"/>
+        <path class="a" marker-end="url(#m4)" d="M606 346 C 656 346, 654 221, 704 221"/>
+        <path class="a" marker-end="url(#m4)" d="M606 393 C 656 393, 656 358, 704 358"/>
+        <path class="ad" marker-end="url(#m4)" d="M326 210 C 280 210, 272 242, 226 242"/>
+        <g class="b"><circle cx="276" cy="115" r="11"/><text x="276" y="119">1</text></g>
+        <g class="b"><circle cx="655" cy="282" r="11"/><text x="655" y="286">2</text></g>
+        <g class="b"><circle cx="655" cy="372" r="11"/><text x="655" y="376">3</text></g>
+        <g class="b"><circle cx="862" cy="164" r="11"/><text x="862" y="168">4</text></g>
+        <g class="b"><circle cx="276" cy="226" r="11"/><text x="276" y="230">5</text></g>
+      </svg>
+      <ol class="legend">
+        <li>The customer asks a question in the app, and Messaging for In-App hands it to the Agentforce service agent.</li>
+        <li>For promotion questions, a Flow action looks up live promotions for that station and date, including expiry.</li>
+        <li>For account questions, the agent reads the Loyalty Management member record: tier, points and vouchers.</li>
+        <li>A daily feed loads each station's unique promotions every morning.</li>
+        <li>The agent answers in plain language, right inside the app.</li>
+      </ol>
+    </figure>
+    <div class="stack"><small>Stack</small><span class="chip">Agentforce</span><span class="chip">Messaging for In-App &amp; Web</span><span class="chip">Loyalty Management</span><span class="chip">Flow</span><span class="chip">Apex</span></div>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="wrap">
+    <div class="kicker">Approach</div>
+    <h2>What these four have in common</h2>
+    <div class="principles">
+      <div class="pr" style="--c:var(--coral)"><i></i><h3>Decide the source of truth first</h3><p>Every architecture starts by deciding where the customer lives. Everything else connects to that one place.</p></div>
+      <div class="pr" style="--c:var(--teal)"><i></i><h3>Zero Copy before ETL</h3><p>If the data already lives somewhere good, query it there. Move data only when speed demands it, and then use an accelerated cache.</p></div>
+      <div class="pr" style="--c:var(--sun)"><i></i><h3>Put AI where the hours go</h3><p>Agents and Claude skills target the specific tasks that cost real agency hours, such as email builds, audiences and FAQs, and the savings get measured.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mondy Rhyne · Independent portfolio prepared for Coastal Cloud. Not an official Coastal Cloud page.</span>
+    <span>Client names withheld. Diagrams are simplified for illustration.</span>
+  </div>
+</footer>
+</body>
+</html>
