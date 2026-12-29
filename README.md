@@ -7,6 +7,6 @@ Four Salesforce architectures by Mondy Rhyne, each with its problem, solution an
 3. Headless MCE with Claude + the MCE MCP server (Databricks audiences, no file downloads)
 4. Agentforce loyalty agent for station-level promotions (Loyalty Management)
 
-Live site: https://txrhyne.github.io/coastal/
+Live site: https://txrhyne.github.io/architectural-portfolio/
 
 A static HTML page served by GitHub Pages. Client names are withheld.
