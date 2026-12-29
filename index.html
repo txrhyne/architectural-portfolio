@@ -37,11 +37,11 @@ nav ul a:hover{color:var(--teal)}
 .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,5.4vw,66px);line-height:1.08;margin:22px 0 22px;max-width:900px;letter-spacing:-.5px}
 .hero h1 em{font-style:italic;color:var(--teal)}
 .hero p.lede{font-size:19px;color:#C9D3DD;max-width:720px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:64px;background:rgba(255,255,255,.08);border-radius:16px 16px 0 0;overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:64px;background:rgba(255,255,255,.08);border-radius:16px 16px 0 0;overflow:hidden}
 .stat{background:var(--navy);padding:28px 26px}
 .stat b{display:block;font-family:var(--serif);font-weight:500;font-size:40px;line-height:1;color:#fff}
 .stat span{display:block;margin-top:10px;font-size:14px;color:#C9D3DD}
-.stat:nth-child(1) b{color:var(--teal)} .stat:nth-child(2) b{color:var(--coral)} .stat:nth-child(3) b{color:var(--sun)} .stat:nth-child(4) b{color:var(--mint)}
+.stat:nth-child(1) b{color:#fff} .stat:nth-child(2) b{color:var(--teal)} .stat:nth-child(3) b{color:var(--coral)} .stat:nth-child(4) b{color:var(--sun)} .stat:nth-child(5) b{color:var(--mint)}
 .wave{position:absolute;right:-120px;top:-60px;width:720px;opacity:.16;pointer-events:none}
 
 /* index */
@@ -159,6 +159,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h1>Salesforce Marketing Cloud architectures by <em>Mondy Rhyne</em></h1>
     <p class="lede">Four client projects using Marketing Cloud Engagement, Marketing Cloud Next, Data Cloud, Databricks and Agentforce.</p>
     <div class="stats">
+      <div class="stat"><b>8 figures</b><span>in ACV closed</span></div>
       <div class="stat"><b>7 → 1</b><span>orgs unified into one home org running MC Next</span></div>
       <div class="stat"><b>80%</b><span>faster email creation with Claude + the MCE MCP server</span></div>
       <div class="stat"><b>$10K+</b><span>a month in agency savings</span></div>
@@ -369,7 +370,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="ps">
       <div class="card problem">
         <h4>Problem</h4>
-        <p>The team had no desire to migrate to MC Next, but still wanted modern AI speed on the platform they already ran. Email production leaned on an agency, so it was slow and costly.</p>
+        <p>The team had no desire to migrate to MC Next, but had demanding customer expectations and wanted to move faster. Email production leaned on an agency, so it was slow and costly.</p>
         <p>Audiences lived in Databricks. Getting them into MCE meant exporting and downloading audience files, which was manual and hard to secure.</p>
       </div>
       <div class="card solution">
