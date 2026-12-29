@@ -74,7 +74,7 @@ nav ul a:hover{color:var(--teal)}
 .card ul{margin:12px 0 0 18px} .card li{margin:6px 0}
 .sub{margin-top:16px;padding:16px 18px;background:var(--mist);border-left:3px solid var(--c);border-radius:0 10px 10px 0;font-size:15px}
 .sub b{display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
-.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:36px}
+.outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-bottom:36px}
 .out{border-radius:14px;padding:22px 24px;background:var(--ink);color:#fff}
 .out b{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1;display:block;color:var(--c2,var(--teal))}
 .out span{display:block;margin-top:8px;font-size:14px;color:#C9D3DD}
@@ -143,7 +143,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <li><a href="#databricks">MC Next + Databricks</a></li>
       <li><a href="#headless">Headless MCE</a></li>
       <li><a href="#loyalty">Loyalty Agent</a></li>
-      <li><a href="#approach">Approach</a></li>
     </ul>
   </div>
 </nav>
@@ -157,8 +156,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </svg>
   <div class="wrap">
     <span class="eyebrow">Architecture portfolio · prepared for Coastal Cloud</span>
-    <h1>Marketing Cloud architecture that turns scattered data into <em>one customer</em>, and hours into minutes.</h1>
-    <p class="lede">Four engagements across Marketing Cloud Engagement, Marketing Cloud Next, Data Cloud, Databricks and Agentforce. Each one covers the problem, the architecture and what changed.</p>
+    <h1>Salesforce Marketing Cloud architectures by <em>Mondy Rhyne</em></h1>
+    <p class="lede">Four client projects using Marketing Cloud Engagement, Marketing Cloud Next, Data Cloud, Databricks and Agentforce.</p>
     <div class="stats">
       <div class="stat"><b>7 → 1</b><span>orgs unified into a single customer view</span></div>
       <div class="stat"><b>80%</b><span>faster email creation with Claude + the MCE MCP server</span></div>
@@ -170,13 +169,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section class="index" id="work">
   <div class="wrap">
-    <div class="kicker">Selected work</div>
-    <h2>Four architectures, four different starting points.</h2>
+    <div class="kicker">Projects</div>
+    <h2>Here are four architectures that Mondy prepared.</h2>
     <div class="tiles">
       <a class="tile" href="#multi-bu" style="--c:var(--coral)"><span class="num">01</span><h3>Multi-BU Marketing Cloud Engagement + MC Next</h3><p>Iconic household brand · 5 Salesforce orgs, 2 MCE orgs, one golden record.</p><span class="go">View architecture →</span></a>
       <a class="tile" href="#databricks" style="--c:var(--teal)"><span class="num">02</span><h3>MC Next on Databricks with Zero Copy</h3><p>Lakehouse data activated without ETL, plus agentic AI.</p><span class="go">View architecture →</span></a>
       <a class="tile" href="#headless" style="--c:var(--pink)"><span class="num">03</span><h3>Headless MCE with Claude + MCP</h3><p>80% faster email builds and prompt-built audiences from Databricks.</p><span class="go">View architecture →</span></a>
-      <a class="tile" href="#loyalty" style="--c:var(--mint)"><span class="num">04</span><h3>Agentforce Loyalty Agent</h3><p>Major oil &amp; gas brand · per-station daily promotions, answered in the app.</p><span class="go">View architecture →</span></a>
+      <a class="tile" href="#loyalty" style="--c:var(--mint)"><span class="num">04</span><h3>Agentforce Loyalty Agent</h3><p>Major oil &amp; gas brand · proof of concept. Per-station promotions answered in the app with Data Cloud RAG.</p><span class="go">View architecture →</span></a>
     </div>
   </div>
 </section>
@@ -197,7 +196,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="card problem">
         <h4>Problem</h4>
         <p>Five Salesforce orgs and two Marketing Cloud Engagement orgs, each holding part of the picture. The business wanted <strong>one source of truth for who their customer was</strong>, across every brand and business unit.</p>
-        <p>Without it, the same person showed up as several contacts, segments overlapped, and no one could see the whole relationship.</p>
       </div>
       <div class="card solution">
         <h4>Solution</h4>
@@ -207,9 +205,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
 
     <div class="outcomes" style="--c2:var(--coral)">
-      <div class="out"><b>7 → 1</b><span>orgs feeding one unified customer profile</span></div>
-      <div class="out"><b>1</b><span>golden record per customer, shared by every BU</span></div>
-      <div class="out"><b>Simple</b><span>form routing: a single Apex callout, no middleware</span></div>
+      <div class="out"><b>7 → 1</b><span>orgs feeding one customer profile</span></div>
+      <div class="out"><b>1</b><span>Apex callout to route form submissions to the right BU org</span></div>
     </div>
 
     <figure>
@@ -281,7 +278,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="bignum">02</div>
       <div>
         <div class="chips"><span class="chip">MC Next</span><span class="chip">Data Cloud</span><span class="chip">Databricks</span><span class="chip">Zero Copy</span><span class="chip">Agentforce</span></div>
-        <h2>Marketing Cloud Next, wired to Databricks</h2>
+        <h2>Marketing Cloud Next connected to Databricks</h2>
         <p class="client">Client: an enterprise brand with a mature Databricks lakehouse</p>
       </div>
     </div>
@@ -358,7 +355,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="bignum">03</div>
       <div>
         <div class="chips"><span class="chip">Marketing Cloud Engagement</span><span class="chip">MCP</span><span class="chip">Claude skills</span><span class="chip">Databricks</span><span class="chip">Python</span></div>
-        <h2>MCE, headless: Claude + the MCE MCP server</h2>
+        <h2>Headless Marketing Cloud Engagement with Claude and the MCE MCP server</h2>
         <p class="client">Client: a brand committed to Marketing Cloud Engagement with no plans to move to MC Next</p>
       </div>
     </div>
@@ -432,33 +429,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="case-head">
       <div class="bignum">04</div>
       <div>
-        <div class="chips"><span class="chip">Agentforce</span><span class="chip">Loyalty Management</span><span class="chip">Messaging for In-App</span><span class="chip">Flow</span></div>
+        <div class="chips"><span class="chip">Proof of concept</span><span class="chip">Agentforce</span><span class="chip">Data Cloud RAG</span><span class="chip">Loyalty Management</span></div>
         <h2>Agentforce loyalty agent for station-level promotions</h2>
-        <p class="client">Client: a major oil &amp; gas brand with a national station network</p>
+        <p class="client">Client: a major oil &amp; gas brand with a national station network (proof of concept)</p>
       </div>
     </div>
 
     <div class="ps">
       <div class="card problem">
         <h4>Problem</h4>
-        <p>Promotions ran <strong>daily and were unique to each station</strong>. Customers couldn't easily tell what was live at their station or when it expired, and the loyalty program needed a proper foundation behind it.</p>
+        <p>Promotions ran <strong>daily and were unique to each station</strong>. Customers couldn't easily tell what was live at their station or when it expired.</p>
       </div>
       <div class="card solution">
         <h4>Solution</h4>
-        <p>An architecture where customers can quickly <strong>ask Agentforce in the app</strong> things like "when does this promotion expire?" The agent looks up the promotions for that station and date, and answers in plain language.</p>
-        <p>We also set up <strong>Salesforce Loyalty Management</strong> (members, tiers, points and vouchers) so the same agent can answer account questions alongside promotions.</p>
+        <p>A proof of concept where customers can <strong>ask Agentforce in the app</strong> questions like "when does this promotion expire?"</p>
+        <p>Promotions are loaded into <strong>Data Cloud and served to the agent with RAG</strong>, so its answers come from the current promotion data for that station.</p>
+        <p>We also set up <strong>Loyalty Management</strong> and worked with several mobile providers so they could <strong>create loyalty promotion rules headlessly in a shared portal</strong>.</p>
       </div>
     </div>
 
-    <div class="outcomes" style="--c2:var(--mint)">
-      <div class="out"><b>Per-station</b><span>daily promotions, answerable on demand</span></div>
-      <div class="out"><b>In-app</b><span>self-service through Agentforce</span></div>
-      <div class="out"><b>1 agent</b><span>for promotions and loyalty account questions</span></div>
-    </div>
 
     <figure>
-      <figcaption><strong>Architecture</strong><span>Mobile app → Agentforce → promotions + Loyalty Management</span></figcaption>
-      <svg class="diagram" viewBox="0 0 1000 460" role="img" aria-label="A customer asks a question in the mobile app. An Agentforce service agent routes it to promotion or loyalty topics, runs a flow to look up station promotions and an action to read the loyalty member record, then answers in the app. A daily feed loads station-specific promotions.">
+      <figcaption><strong>Architecture</strong><span>Mobile app → Agentforce → Data Cloud RAG + Loyalty Management</span></figcaption>
+      <svg class="diagram" viewBox="0 0 1000 460" role="img" aria-label="A customer asks a question in the mobile app. An Agentforce service agent retrieves station promotions from Data Cloud using RAG and reads the loyalty member record, then answers in the app. Mobile providers create loyalty promotion rules headlessly in a shared portal, and those promotions are loaded into Data Cloud.">
         <defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#323B52"/></marker></defs>
         <!-- phone -->
         <rect x="36" y="30" width="214" height="400" rx="30" fill="#1D2230"/>
@@ -480,47 +473,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <rect class="r" x="306" y="16" width="320" height="428" rx="16"/><text class="rl mid" x="466" y="44">AGENTFORCE</text>
         <rect class="k" x="326" y="64" width="280" height="70" rx="10"/><text class="h mid" x="466" y="94" style="fill:#fff">Agentforce Service Agent</text><text class="s mid" x="466" y="114" style="fill:#D9EEF2">Messaging for In-App</text>
         <rect class="t" x="326" y="154" width="280" height="110" rx="10"/><text class="h mid" x="466" y="180">Topics</text><text class="s mid" x="466" y="204">Station promotions</text><text class="s mid" x="466" y="224">Loyalty account</text><text class="s mid" x="466" y="244">Rewards &amp; vouchers</text>
-        <rect class="n" x="326" y="284" width="280" height="140" rx="10"/><text class="h mid" x="466" y="312">Actions</text><text class="s mid" x="466" y="338">Flow: get promotions by</text><text class="s mid" x="466" y="356">station + date + expiry</text><text class="s mid" x="466" y="384">Loyalty member lookup:</text><text class="s mid" x="466" y="402">tier · points · vouchers</text>
+        <rect class="n" x="326" y="284" width="280" height="140" rx="10"/><text class="h mid" x="466" y="312">Actions</text><text class="s mid" x="466" y="338">Loyalty member lookup:</text><text class="s mid" x="466" y="356">tier · points · vouchers</text><text class="s mid" x="466" y="384">Retriever: promotions by</text><text class="s mid" x="466" y="402">station + expiry (RAG)</text>
         <!-- data -->
-        <rect class="r" x="686" y="16" width="298" height="428" rx="16"/><text class="rl mid" x="835" y="44">SALESFORCE DATA</text>
-        <rect class="n" x="706" y="64" width="258" height="86" rx="10"/><text class="h mid" x="835" y="92">Daily promotion feed</text><text class="s mid" x="835" y="114">unique per station</text><text class="s mid" x="835" y="132">loaded every morning</text>
-        <rect class="t" x="706" y="178" width="258" height="86" rx="10"/><text class="h mid" x="835" y="206">Promotions &amp; stations</text><text class="s mid" x="835" y="228">start / end dates</text><text class="s mid" x="835" y="246">eligibility rules</text>
-        <rect class="c" x="706" y="292" width="258" height="132" rx="10"/><text class="h mid" x="835" y="324" style="fill:#fff">Loyalty Management</text><text class="s mid" x="835" y="350" style="fill:#fff">members · tiers</text><text class="s mid" x="835" y="370" style="fill:#fff">points ledger</text><text class="s mid" x="835" y="390" style="fill:#fff">vouchers &amp; promotions</text>
+        <rect class="r" x="686" y="16" width="298" height="428" rx="16"/><text class="rl mid" x="835" y="44">SALESFORCE</text>
+        <rect class="n" x="706" y="64" width="258" height="86" rx="10"/><text class="h mid" x="835" y="92">Shared promotion portal</text><text class="s mid" x="835" y="114">mobile providers create</text><text class="s mid" x="835" y="132">promotion rules headlessly</text>
+        <rect class="c" x="706" y="178" width="258" height="100" rx="10"/><text class="h mid" x="835" y="208" style="fill:#fff">Loyalty Management</text><text class="s mid" x="835" y="232" style="fill:#fff">promotion rules · members</text><text class="s mid" x="835" y="252" style="fill:#fff">tiers · points · vouchers</text>
+        <rect class="t" x="706" y="306" width="258" height="118" rx="10"/><text class="h mid" x="835" y="336">Data Cloud RAG</text><text class="s mid" x="835" y="360">promotions loaded &amp; chunked</text><text class="s mid" x="835" y="380">vector search index</text><text class="s mid" x="835" y="400">grounds the agent's answers</text>
         <!-- arrows -->
         <path class="a" marker-end="url(#m4)" d="M228 135 C 280 135, 276 99, 324 99"/>
         <path class="a" marker-end="url(#m4)" d="M466 134 L 466 152"/>
         <path class="a" marker-end="url(#m4)" d="M466 264 L 466 282"/>
         <path class="a" marker-end="url(#m4)" d="M835 150 L 835 176"/>
-        <path class="a" marker-end="url(#m4)" d="M606 346 C 656 346, 654 221, 704 221"/>
-        <path class="a" marker-end="url(#m4)" d="M606 393 C 656 393, 656 358, 704 358"/>
+        <path class="a" marker-end="url(#m4)" d="M835 278 L 835 304"/>
+        <path class="a" marker-end="url(#m4)" d="M606 346 C 656 346, 654 228, 704 228"/>
+        <path class="a" marker-end="url(#m4)" d="M606 393 C 656 393, 656 365, 704 365"/>
         <path class="ad" marker-end="url(#m4)" d="M326 210 C 280 210, 272 242, 226 242"/>
         <g class="b"><circle cx="276" cy="115" r="11"/><text x="276" y="119">1</text></g>
-        <g class="b"><circle cx="655" cy="282" r="11"/><text x="655" y="286">2</text></g>
-        <g class="b"><circle cx="655" cy="372" r="11"/><text x="655" y="376">3</text></g>
-        <g class="b"><circle cx="862" cy="164" r="11"/><text x="862" y="168">4</text></g>
-        <g class="b"><circle cx="276" cy="226" r="11"/><text x="276" y="230">5</text></g>
+        <g class="b"><circle cx="656" cy="381" r="11"/><text x="656" y="385">2</text></g>
+        <g class="b"><circle cx="655" cy="286" r="11"/><text x="655" y="290">3</text></g>
+        <g class="b"><circle cx="862" cy="163" r="11"/><text x="862" y="167">4</text></g>
+        <g class="b"><circle cx="862" cy="291" r="11"/><text x="862" y="295">5</text></g>
+        <g class="b"><circle cx="276" cy="226" r="11"/><text x="276" y="230">6</text></g>
       </svg>
       <ol class="legend">
         <li>The customer asks a question in the app, and Messaging for In-App hands it to the Agentforce service agent.</li>
-        <li>For promotion questions, a Flow action looks up live promotions for that station and date, including expiry.</li>
+        <li>For promotion questions, the agent retrieves that station's promotions and expiry dates from Data Cloud using RAG.</li>
         <li>For account questions, the agent reads the Loyalty Management member record: tier, points and vouchers.</li>
-        <li>A daily feed loads each station's unique promotions every morning.</li>
-        <li>The agent answers in plain language, right inside the app.</li>
+        <li>Mobile providers create loyalty promotion rules headlessly in a shared portal.</li>
+        <li>Those promotions are loaded into Data Cloud and indexed for retrieval.</li>
+        <li>The agent answers in plain language inside the app.</li>
       </ol>
     </figure>
-    <div class="stack"><small>Stack</small><span class="chip">Agentforce</span><span class="chip">Messaging for In-App &amp; Web</span><span class="chip">Loyalty Management</span><span class="chip">Flow</span><span class="chip">Apex</span></div>
-  </div>
-</section>
-
-<section class="approach" id="approach">
-  <div class="wrap">
-    <div class="kicker">Approach</div>
-    <h2>What these four have in common</h2>
-    <div class="principles">
-      <div class="pr" style="--c:var(--coral)"><i></i><h3>Decide the source of truth first</h3><p>Every architecture starts by deciding where the customer lives. Everything else connects to that one place.</p></div>
-      <div class="pr" style="--c:var(--teal)"><i></i><h3>Zero Copy before ETL</h3><p>If the data already lives somewhere good, query it there. Move data only when speed demands it, and then use an accelerated cache.</p></div>
-      <div class="pr" style="--c:var(--sun)"><i></i><h3>Put AI where the hours go</h3><p>Agents and Claude skills target the specific tasks that cost real agency hours, such as email builds, audiences and FAQs, and the savings get measured.</p></div>
-    </div>
+    <div class="stack"><small>Stack</small><span class="chip">Agentforce</span><span class="chip">Messaging for In-App</span><span class="chip">Data Cloud RAG</span><span class="chip">Vector search</span><span class="chip">Loyalty Management</span><span class="chip">Shared partner portal</span></div>
   </div>
 </section>
 
