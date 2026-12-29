@@ -1,4 +1,4 @@
-# Marketing Cloud Architecture Portfolio
+# Architectural Portfolio
 
 Four Salesforce architectures by Mondy Rhyne, each with its problem, solution and outcomes:
 
