@@ -173,7 +173,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="kicker">Projects</div>
     <h2>Here are four architectures that Mondy prepared.</h2>
     <div class="tiles">
-      <a class="tile" href="#multi-bu" style="--c:var(--coral)"><span class="num">01</span><h3>Multi-BU Marketing Cloud Engagement + MC Next</h3><p>Iconic household brand · 5 Salesforce orgs and 2 MCE orgs, one home org running MC Next.</p><span class="go">View architecture →</span></a>
+      <a class="tile" href="#multi-bu" style="--c:var(--coral)"><span class="num">01</span><h3>Multi-BU Marketing Cloud Engagement + MC Next</h3><p>Iconic household brand · 5 Salesforce orgs and 2 MCE orgs, one home org running MC Next, a data space per MCE EID.</p><span class="go">View architecture →</span></a>
       <a class="tile" href="#databricks" style="--c:var(--teal)"><span class="num">02</span><h3>MC Next on Databricks with Zero Copy</h3><p>Lakehouse data activated without ETL, plus agentic AI.</p><span class="go">View architecture →</span></a>
       <a class="tile" href="#headless" style="--c:var(--pink)"><span class="num">03</span><h3>Headless MCE with Claude + MCP</h3><p>80% faster email builds and prompt-built audiences from Databricks.</p><span class="go">View architecture →</span></a>
       <a class="tile" href="#loyalty" style="--c:var(--mint)"><span class="num">04</span><h3>Agentforce Loyalty Agent</h3><p>Major oil &amp; gas brand · proof of concept. Per-station promotions answered in the app with Data Cloud RAG.</p><span class="go">View architecture →</span></a>
@@ -200,19 +200,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <div class="card solution">
         <h4>Solution</h4>
-        <p>A centralized <strong>home Salesforce org running Data Cloud and a Marketing Cloud Next org</strong>, connected to the five business-unit orgs as companion orgs. Data Cloud's identity resolution builds a unified individual for each customer. MC Next works directly on those profiles in the home org, and both MCE orgs connect to the home org for segments and activation.</p>
-        <div class="sub"><b>Sub-problem: forms</b>The forms lived in MC Next in the home org. How does a submission land in the right BU org's CRM? With a very simple <strong>Apex callout</strong> that posts it to the owning BU org through a Named Credential.</div>
+        <p>A centralized <strong>home Salesforce org running Data Cloud and a Marketing Cloud Next org</strong>, connected to the five business-unit orgs as companion orgs. Data Cloud's identity resolution builds a unified individual for each customer. MC Next works directly on those profiles in the home org, and both MCE orgs connect to the home org for segments and activation. Each MCE instance's EID lands in <strong>its own Data Cloud data space</strong>, so each brand's data and segments stay separate.</p>
+        <div class="sub"><b>Sub-problem: the enterprise view</b>The business still needed one master view across both MCE instances. We built a master <strong>Enterprise data space</strong> using <strong>data space filters</strong>, and we built it custom. The documentation for this pattern was incomplete, so rather than fight it we designed the filter logic ourselves.</div>
+        <div class="sub"><b>Sub-problem: forms</b>The forms lived in MC Next in the home org. The business unit behind MCE instance 2 didn't want full buy-in to MC Next for real time yet, and we respected that. Its form submissions still had to land in its own core org, so a very simple <strong>Apex callout</strong> posts each one back there through a Named Credential.</div>
       </div>
     </div>
 
     <div class="outcomes" style="--c2:var(--coral)">
       <div class="out"><b>7 → 1</b><span>orgs feeding one home org running Data Cloud and MC Next</span></div>
-      <div class="out"><b>1</b><span>Apex callout to route form submissions to the right BU org</span></div>
+      <div class="out"><b>2 + 1</b><span>data spaces: one per MCE EID, plus a custom-filtered Enterprise data space</span></div>
+      <div class="out"><b>1</b><span>Apex callout sending form submissions back to the core org</span></div>
     </div>
 
     <figure>
       <figcaption><strong>Architecture</strong><span>Hub-and-spoke: companion orgs → home org with Data Cloud + MC Next → MCE</span></figcaption>
-      <svg class="diagram" viewBox="0 0 960 460" role="img" aria-label="Five companion Salesforce orgs feed Data Cloud in a home org that also runs Marketing Cloud Next. The home org activates segments to two Marketing Cloud Engagement orgs. Forms live in MC Next; each submission goes to an Apex handler in the home org, which calls out to the owning business-unit org.">
+      <svg class="diagram" viewBox="0 0 960 460" role="img" aria-label="Five companion Salesforce orgs feed Data Cloud in a home org that also runs Marketing Cloud Next. Each Marketing Cloud Engagement org's EID maps to its own data space, with a custom-filtered Enterprise data space over both. The home org activates segments to the two Marketing Cloud Engagement orgs. Forms live in MC Next; each submission goes to an Apex handler in the home org, which calls back out to the core org for MCE B's business unit, which has not moved to MC Next yet.">
         <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#323B52"/></marker></defs>
         <!-- regions -->
         <rect class="r" x="16" y="16" width="224" height="428" rx="16"/><text class="rl mid" x="128" y="44">COMPANION ORGS · 5 BUs</text>
@@ -223,18 +225,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <rect class="n" x="36" y="64" width="184" height="56" rx="10"/><text class="h mid" x="128" y="88">BU Org 1</text><text class="s mid" x="128" y="106">Sales &amp; Service Cloud</text>
           <rect class="n" x="36" y="136" width="184" height="56" rx="10"/><text class="h mid" x="128" y="160">BU Org 2</text><text class="s mid" x="128" y="178">Sales &amp; Service Cloud</text>
           <rect class="n" x="36" y="208" width="184" height="56" rx="10"/><text class="h mid" x="128" y="232">BU Org 3</text><text class="s mid" x="128" y="250">Sales &amp; Service Cloud</text>
-          <rect class="n" x="36" y="280" width="184" height="56" rx="10"/><text class="h mid" x="128" y="304">BU Org 4</text><text class="s mid" x="128" y="322">Sales &amp; Service Cloud</text>
+          <rect class="n" x="36" y="280" width="184" height="56" rx="10" style="stroke:#FF895A;stroke-width:2"/><text class="h mid" x="128" y="304">BU Org 4 · core org</text><text class="s mid" x="128" y="322">MCE B's business unit</text>
           <rect class="n" x="36" y="352" width="184" height="56" rx="10"/><text class="h mid" x="128" y="376">BU Org 5</text><text class="s mid" x="128" y="394">Sales &amp; Service Cloud</text>
         </g>
         <!-- home -->
         <rect class="k" x="320" y="60" width="290" height="48" rx="10"/><text class="h w mid" x="465" y="89" style="fill:#fff">Salesforce Home Org</text>
-        <rect class="t" x="320" y="122" width="290" height="150" rx="10"/>
+        <rect class="t" x="320" y="122" width="290" height="154" rx="10"/>
         <text class="h mid" x="465" y="144">Data Cloud</text>
-        <text class="s" x="340" y="168">• CRM connectors ×5 → data streams</text>
-        <text class="s" x="340" y="188">• Identity resolution rules</text>
-        <text class="s" x="340" y="208">• Unified Individual (golden record)</text>
-        <text class="s" x="340" y="228">• Calculated insights &amp; segments</text>
-        <text class="s" x="340" y="248">• MCE engagement data ingested</text>
+        <text class="s" x="340" y="166">• CRM connectors ×5 → data streams</text>
+        <text class="s" x="340" y="184">• Identity resolution rules</text>
+        <text class="s" x="340" y="202">• Unified Individual (golden record)</text>
+        <text class="s" x="340" y="220">• Calculated insights &amp; segments</text>
+        <text class="s" x="340" y="238">• Data space per MCE EID (A, B)</text>
+        <text class="s" x="340" y="256">• Enterprise data space (custom filters)</text>
         <rect class="c" x="320" y="284" width="290" height="52" rx="10"/>
         <text class="h mid" x="475" y="306" style="fill:#fff">Marketing Cloud Next</text>
         <text class="s mid" x="475" y="324" style="fill:#fff">unified profiles · forms</text>
@@ -242,38 +245,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <text class="h mid" x="475" y="372">Form handler</text>
         <text class="s mid" x="475" y="392">Apex callout via Named Credential</text>
         <!-- MCE -->
-        <rect class="n" x="710" y="84" width="214" height="64" rx="10"/><text class="h mid" x="817" y="112">MCE Org A</text><text class="s mid" x="817" y="130">brand journeys &amp; sends</text>
-        <rect class="n" x="710" y="176" width="214" height="64" rx="10"/><text class="h mid" x="817" y="204">MCE Org B</text><text class="s mid" x="817" y="222">brand journeys &amp; sends</text>
+        <rect class="n" x="710" y="84" width="214" height="64" rx="10"/><text class="h mid" x="817" y="112">MCE Org A</text><text class="s mid" x="817" y="130">EID A → data space A</text>
+        <rect class="n" x="710" y="176" width="214" height="64" rx="10"/><text class="h mid" x="817" y="204">MCE Org B</text><text class="s mid" x="817" y="222">EID B → data space B</text>
         <!-- arrows -->
         <path class="a" marker-end="url(#m1)" d="M220 88 C 272 88, 270 160, 318 160"/>
         <path class="a" marker-end="url(#m1)" d="M220 160 C 272 160, 270 185, 318 185"/>
         <path class="a" marker-end="url(#m1)" d="M220 232 C 272 232, 270 210, 318 210"/>
         <path class="a" marker-end="url(#m1)" d="M220 304 C 272 304, 270 235, 318 235"/>
         <path class="a" marker-end="url(#m1)" d="M220 370 C 272 370, 270 260, 318 260"/>
-        <path class="a" marker-end="url(#m1)" d="M465 272 L 465 282"/>
+        <path class="a" marker-end="url(#m1)" d="M465 276 L 465 282"/>
         <path class="a" marker-end="url(#m1)" d="M610 180 C 662 180, 660 116, 708 116"/>
         <path class="a" marker-end="url(#m1)" d="M610 200 C 662 200, 660 200, 708 200"/>
         <path class="ad" marker-end="url(#m1)" d="M708 226 C 660 232, 660 250, 612 250"/>
         <path class="a" marker-end="url(#m1)" d="M465 336 L 465 346"/>
-        <path class="a" marker-end="url(#m1)" d="M320 396 L 222 396" style="stroke:#FF895A"/>
+        <path class="a" marker-end="url(#m1)" d="M320 380 C 270 380, 272 324, 222 324" style="stroke:#FF895A"/>
         <!-- badges -->
         <g class="b"><circle cx="270" cy="221" r="11"/><text x="270" y="225">1</text></g>
         <g class="b"><circle cx="344" cy="310" r="11" style="fill:#1D2230"/><text x="344" y="314">2</text></g>
         <g class="b"><circle cx="660" cy="148" r="11"/><text x="660" y="152">3</text></g>
         <g class="b"><circle cx="660" cy="240" r="11"/><text x="660" y="244">4</text></g>
         <g class="b"><circle cx="344" cy="380" r="11"/><text x="344" y="384">5</text></g>
-        <g class="b"><circle cx="271" cy="396" r="11"/><text x="271" y="400">6</text></g>
+        <g class="b"><circle cx="271" cy="352" r="11"/><text x="271" y="356">6</text></g>
       </svg>
       <ol class="legend">
         <li>Each BU org streams accounts, contacts and cases into Data Cloud through the CRM connector.</li>
         <li>A Marketing Cloud Next org runs in the home org on the same unified profiles.</li>
         <li>Unified segments are activated from the home org to both MCE orgs.</li>
-        <li>Email engagement flows back into Data Cloud, so the profile stays complete.</li>
+        <li>Email engagement from each MCE EID flows back into its own data space. A custom-filtered Enterprise data space gives the master view across both.</li>
         <li>Forms live in MC Next. Each submission goes to an Apex form handler in the home org.</li>
-        <li>The handler makes a simple Apex callout that creates the lead or contact in the owning BU org.</li>
+        <li>The handler makes a simple Apex callout that creates the lead or contact back in the core org for MCE B's business unit, which isn't on MC Next for real time yet.</li>
       </ol>
     </figure>
-    <div class="stack"><small>Stack</small><span class="chip">Data Cloud</span><span class="chip">Identity Resolution</span><span class="chip">CRM Connector</span><span class="chip">MC Next</span><span class="chip">Marketing Cloud Engagement</span><span class="chip">MC Connect</span><span class="chip">Apex callouts</span><span class="chip">Named Credentials</span></div>
+    <div class="stack"><small>Stack</small><span class="chip">Data Cloud</span><span class="chip">Identity Resolution</span><span class="chip">Data Spaces</span><span class="chip">Data Space Filters</span><span class="chip">CRM Connector</span><span class="chip">MC Next</span><span class="chip">Marketing Cloud Engagement</span><span class="chip">MC Connect</span><span class="chip">Apex callouts</span><span class="chip">Named Credentials</span></div>
   </div>
 </section>
 
