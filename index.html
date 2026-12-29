@@ -448,7 +448,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <div class="card solution">
         <h4>Solution</h4>
-        <p>A proof of concept where customers can <strong>ask Agentforce in the app</strong> questions like "when does this promotion expire?"</p>
+        <p>A proof of concept built <strong>in partnership with the app developer for the brand's convenience store stations</strong>. Customers scan a QR code at the station, then <strong>ask Agentforce in the app</strong> questions like "when does this promotion expire?"</p>
         <p>Promotions are loaded into <strong>Data Cloud and served to the agent with RAG</strong>, so its answers come from the current promotion data for that station.</p>
         <p>We also set up <strong>Loyalty Management</strong> and worked with several mobile providers so they could <strong>create loyalty promotion rules headlessly in a shared portal</strong>.</p>
       </div>
@@ -457,23 +457,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
     <figure>
       <figcaption><strong>Architecture</strong><span>Mobile app → Agentforce → Data Cloud RAG + Loyalty Management</span></figcaption>
-      <svg class="diagram" viewBox="0 0 1000 460" role="img" aria-label="A customer asks a question in the mobile app. An Agentforce service agent retrieves station promotions from Data Cloud using RAG and reads the loyalty member record, then answers in the app. Mobile providers create loyalty promotion rules headlessly in a shared portal, and those promotions are loaded into Data Cloud.">
+      <svg class="diagram" viewBox="0 0 1000 460" role="img" aria-label="A customer scans a QR code at the station, then asks a question in the convenience store app. An Agentforce service agent retrieves station promotions from Data Cloud using RAG and reads the loyalty member record, then answers in the app. Mobile providers create loyalty promotion rules headlessly in a shared portal, and those promotions are loaded into Data Cloud.">
         <defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#323B52"/></marker></defs>
         <!-- phone -->
         <rect x="36" y="30" width="214" height="400" rx="30" fill="#1D2230"/>
         <rect x="48" y="62" width="190" height="340" rx="16" fill="#fff"/>
         <rect x="118" y="40" width="50" height="8" rx="4" fill="#323B52"/>
         <text class="rl mid" x="143" y="84">STATION APP</text>
-        <rect x="90" y="100" width="138" height="70" rx="14" fill="#61C8D1"/>
-        <text class="s" x="100" y="122" style="fill:#1D2230">Is the coffee deal at</text>
-        <text class="s" x="100" y="138" style="fill:#1D2230">my station still on?</text>
-        <text class="s" x="100" y="154" style="fill:#1D2230">When does it end?</text>
-        <rect x="58" y="188" width="166" height="108" rx="14" fill="#F2FDFF" stroke="#9CDDE2"/>
-        <text class="s" x="68" y="210">Yes! 2-for-$4 coffee at</text>
-        <text class="s" x="68" y="226">your station runs until</text>
-        <text class="s" x="68" y="242">11:59 PM tonight.</text>
-        <text class="s" x="68" y="262">You have 1,240 points,</text>
-        <text class="s" x="68" y="278">enough for a free wash.</text>
+        <!-- QR scan step -->
+        <rect x="58" y="96" width="166" height="52" rx="12" fill="#FFF1EA" stroke="#FF895A"/>
+        <rect x="66" y="103" width="38" height="38" fill="#fff"/>
+        <g fill="#1D2230">
+          <rect x="66" y="103" width="12" height="12"/><rect x="92" y="103" width="12" height="12"/><rect x="66" y="129" width="12" height="12"/>
+          <rect x="82" y="105" width="4" height="4"/><rect x="86" y="113" width="4" height="4"/><rect x="80" y="119" width="4" height="4"/>
+          <rect x="92" y="119" width="4" height="4"/><rect x="98" y="125" width="4" height="4"/><rect x="84" y="129" width="4" height="4"/>
+          <rect x="92" y="135" width="4" height="4"/><rect x="100" y="137" width="4" height="4"/><rect x="86" y="137" width="4" height="4"/>
+        </g>
+        <g fill="#fff"><rect x="68" y="105" width="8" height="8"/><rect x="94" y="105" width="8" height="8"/><rect x="68" y="131" width="8" height="8"/></g>
+        <g fill="#1D2230"><rect x="70" y="107" width="4" height="4"/><rect x="96" y="107" width="4" height="4"/><rect x="70" y="133" width="4" height="4"/></g>
+        <text class="s" x="112" y="118" style="font-weight:700;fill:#1D2230">Scans QR code</text>
+        <text class="s" x="112" y="135">station identified</text>
+        <rect x="90" y="160" width="138" height="70" rx="14" fill="#61C8D1"/>
+        <text class="s" x="100" y="182" style="fill:#1D2230">Is the coffee deal at</text>
+        <text class="s" x="100" y="198" style="fill:#1D2230">my station still on?</text>
+        <text class="s" x="100" y="214" style="fill:#1D2230">When does it end?</text>
+        <rect x="58" y="244" width="166" height="108" rx="14" fill="#F2FDFF" stroke="#9CDDE2"/>
+        <text class="s" x="68" y="266">Yes! 2-for-$4 coffee at</text>
+        <text class="s" x="68" y="282">your station runs until</text>
+        <text class="s" x="68" y="298">11:59 PM tonight.</text>
+        <text class="s" x="68" y="318">You have 1,240 points,</text>
+        <text class="s" x="68" y="334">enough for a free wash.</text>
         <text class="s mid" x="143" y="388" style="font-size:10px;fill:#5A6378">illustrative conversation</text>
         <!-- agentforce -->
         <rect class="r" x="306" y="16" width="320" height="428" rx="16"/><text class="rl mid" x="466" y="44">AGENTFORCE</text>
@@ -486,22 +499,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <rect class="c" x="706" y="178" width="258" height="100" rx="10"/><text class="h mid" x="835" y="208" style="fill:#fff">Loyalty Management</text><text class="s mid" x="835" y="232" style="fill:#fff">promotion rules · members</text><text class="s mid" x="835" y="252" style="fill:#fff">tiers · points · vouchers</text>
         <rect class="t" x="706" y="306" width="258" height="118" rx="10"/><text class="h mid" x="835" y="336">Data Cloud RAG</text><text class="s mid" x="835" y="360">promotions loaded &amp; chunked</text><text class="s mid" x="835" y="380">vector search index</text><text class="s mid" x="835" y="400">grounds the agent's answers</text>
         <!-- arrows -->
-        <path class="a" marker-end="url(#m4)" d="M228 135 C 280 135, 276 99, 324 99"/>
+        <path class="a" marker-end="url(#m4)" d="M228 195 C 280 195, 276 99, 324 99"/>
         <path class="a" marker-end="url(#m4)" d="M466 134 L 466 152"/>
         <path class="a" marker-end="url(#m4)" d="M466 264 L 466 282"/>
         <path class="a" marker-end="url(#m4)" d="M835 150 L 835 176"/>
         <path class="a" marker-end="url(#m4)" d="M835 278 L 835 304"/>
         <path class="a" marker-end="url(#m4)" d="M606 346 C 656 346, 654 228, 704 228"/>
         <path class="a" marker-end="url(#m4)" d="M606 393 C 656 393, 656 365, 704 365"/>
-        <path class="ad" marker-end="url(#m4)" d="M326 210 C 280 210, 272 242, 226 242"/>
-        <g class="b"><circle cx="276" cy="115" r="11"/><text x="276" y="119">1</text></g>
-        <g class="b"><circle cx="656" cy="381" r="11"/><text x="656" y="385">2</text></g>
-        <g class="b"><circle cx="655" cy="286" r="11"/><text x="655" y="290">3</text></g>
-        <g class="b"><circle cx="862" cy="163" r="11"/><text x="862" y="167">4</text></g>
-        <g class="b"><circle cx="862" cy="291" r="11"/><text x="862" y="295">5</text></g>
-        <g class="b"><circle cx="276" cy="226" r="11"/><text x="276" y="230">6</text></g>
+        <path class="ad" marker-end="url(#m4)" d="M326 210 C 280 210, 272 300, 226 300"/>
+        <g class="b"><circle cx="268" cy="100" r="11"/><text x="268" y="104">1</text></g><path d="M250 112 L 260 106" stroke="#FF895A" stroke-width="1.5"/>
+        <g class="b"><circle cx="277" cy="147" r="11"/><text x="277" y="151">2</text></g>
+        <g class="b"><circle cx="656" cy="381" r="11"/><text x="656" y="385">3</text></g>
+        <g class="b"><circle cx="655" cy="286" r="11"/><text x="655" y="290">4</text></g>
+        <g class="b"><circle cx="862" cy="163" r="11"/><text x="862" y="167">5</text></g>
+        <g class="b"><circle cx="862" cy="291" r="11"/><text x="862" y="295">6</text></g>
+        <g class="b"><circle cx="276" cy="255" r="11"/><text x="276" y="259">7</text></g>
       </svg>
       <ol class="legend">
+        <li>The customer scans a QR code at the station in the convenience store app, built with our app developer partner, so the agent knows which station they're at.</li>
         <li>The customer asks a question in the app, and Messaging for In-App hands it to the Agentforce service agent.</li>
         <li>For promotion questions, the agent retrieves that station's promotions and expiry dates from Data Cloud using RAG.</li>
         <li>For account questions, the agent reads the Loyalty Management member record: tier, points and vouchers.</li>
