@@ -159,7 +159,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h1>Salesforce Marketing Cloud architectures by <em>Mondy Rhyne</em></h1>
     <p class="lede">Four client projects using Marketing Cloud Engagement, Marketing Cloud Next, Data Cloud, Databricks and Agentforce.</p>
     <div class="stats">
-      <div class="stat"><b>7 → 1</b><span>orgs unified into a single customer view</span></div>
+      <div class="stat"><b>7 → 1</b><span>orgs unified into one home org running MC Next</span></div>
       <div class="stat"><b>80%</b><span>faster email creation with Claude + the MCE MCP server</span></div>
       <div class="stat"><b>$10K+</b><span>a month in agency savings</span></div>
       <div class="stat"><b>~50 hrs</b><span>saved with agentic AI on MC Next</span></div>
@@ -172,7 +172,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="kicker">Projects</div>
     <h2>Here are four architectures that Mondy prepared.</h2>
     <div class="tiles">
-      <a class="tile" href="#multi-bu" style="--c:var(--coral)"><span class="num">01</span><h3>Multi-BU Marketing Cloud Engagement + MC Next</h3><p>Iconic household brand · 5 Salesforce orgs, 2 MCE orgs, one golden record.</p><span class="go">View architecture →</span></a>
+      <a class="tile" href="#multi-bu" style="--c:var(--coral)"><span class="num">01</span><h3>Multi-BU Marketing Cloud Engagement + MC Next</h3><p>Iconic household brand · 5 Salesforce orgs and 2 MCE orgs, one home org running MC Next.</p><span class="go">View architecture →</span></a>
       <a class="tile" href="#databricks" style="--c:var(--teal)"><span class="num">02</span><h3>MC Next on Databricks with Zero Copy</h3><p>Lakehouse data activated without ETL, plus agentic AI.</p><span class="go">View architecture →</span></a>
       <a class="tile" href="#headless" style="--c:var(--pink)"><span class="num">03</span><h3>Headless MCE with Claude + MCP</h3><p>80% faster email builds and prompt-built audiences from Databricks.</p><span class="go">View architecture →</span></a>
       <a class="tile" href="#loyalty" style="--c:var(--mint)"><span class="num">04</span><h3>Agentforce Loyalty Agent</h3><p>Major oil &amp; gas brand · proof of concept. Per-station promotions answered in the app with Data Cloud RAG.</p><span class="go">View architecture →</span></a>
@@ -199,19 +199,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <div class="card solution">
         <h4>Solution</h4>
-        <p>A centralized <strong>home Salesforce org running Data Cloud</strong>, connected to the five business-unit orgs as companion orgs. Data Cloud's identity resolution builds a unified individual for each customer, and both MCE orgs connect to the home org for segments and activation.</p>
+        <p>A centralized <strong>home Salesforce org running Data Cloud and a Marketing Cloud Next org</strong>, connected to the five business-unit orgs as companion orgs. Data Cloud's identity resolution builds a unified individual for each customer. MC Next works directly on those profiles in the home org, and both MCE orgs connect to the home org for segments and activation.</p>
         <div class="sub"><b>Sub-problem: forms</b>How does a form filled out on the home side land in the right CRM? With a very simple <strong>Apex callout</strong>: the home org receives the submission and posts it to the owning BU org through a Named Credential.</div>
       </div>
     </div>
 
     <div class="outcomes" style="--c2:var(--coral)">
-      <div class="out"><b>7 → 1</b><span>orgs feeding one customer profile</span></div>
+      <div class="out"><b>7 → 1</b><span>orgs feeding one home org running Data Cloud and MC Next</span></div>
       <div class="out"><b>1</b><span>Apex callout to route form submissions to the right BU org</span></div>
     </div>
 
     <figure>
-      <figcaption><strong>Architecture</strong><span>Hub-and-spoke: companion orgs → home org with Data Cloud → MCE</span></figcaption>
-      <svg class="diagram" viewBox="0 0 960 460" role="img" aria-label="Five companion Salesforce orgs feed Data Cloud in a home org, which activates segments to two Marketing Cloud Engagement orgs. A web form posts to an Apex handler in the home org, which calls out to the owning business-unit org.">
+      <figcaption><strong>Architecture</strong><span>Hub-and-spoke: companion orgs → home org with Data Cloud + MC Next → MCE</span></figcaption>
+      <svg class="diagram" viewBox="0 0 960 460" role="img" aria-label="Five companion Salesforce orgs feed Data Cloud in a home org that also runs Marketing Cloud Next. The home org activates segments to two Marketing Cloud Engagement orgs. A web form posts to an Apex handler in the home org, which calls out to the owning business-unit org.">
         <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#323B52"/></marker></defs>
         <!-- regions -->
         <rect class="r" x="16" y="16" width="224" height="428" rx="16"/><text class="rl mid" x="128" y="44">COMPANION ORGS · 5 BUs</text>
@@ -227,47 +227,53 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </g>
         <!-- home -->
         <rect class="k" x="320" y="60" width="290" height="48" rx="10"/><text class="h w mid" x="465" y="89" style="fill:#fff">Salesforce Home Org</text>
-        <rect class="t" x="320" y="124" width="290" height="196" rx="10"/>
-        <text class="h mid" x="465" y="150">Data Cloud</text>
-        <text class="s" x="340" y="178">• CRM connectors ×5 → data streams</text>
-        <text class="s" x="340" y="204">• Identity resolution rules</text>
-        <text class="s" x="340" y="230">• Unified Individual (golden record)</text>
-        <text class="s" x="340" y="256">• Calculated insights &amp; segments</text>
-        <text class="s" x="340" y="282">• MCE engagement data ingested</text>
-        <rect class="n" x="320" y="340" width="290" height="72" rx="10" style="stroke:#FF895A"/>
-        <text class="h mid" x="465" y="366">Form handler</text>
-        <text class="s mid" x="465" y="386">Apex REST + Named Credential callout</text>
+        <rect class="t" x="320" y="122" width="290" height="150" rx="10"/>
+        <text class="h mid" x="465" y="144">Data Cloud</text>
+        <text class="s" x="340" y="168">• CRM connectors ×5 → data streams</text>
+        <text class="s" x="340" y="188">• Identity resolution rules</text>
+        <text class="s" x="340" y="208">• Unified Individual (golden record)</text>
+        <text class="s" x="340" y="228">• Calculated insights &amp; segments</text>
+        <text class="s" x="340" y="248">• MCE engagement data ingested</text>
+        <rect class="c" x="320" y="284" width="290" height="52" rx="10"/>
+        <text class="h mid" x="475" y="306" style="fill:#fff">Marketing Cloud Next</text>
+        <text class="s mid" x="475" y="324" style="fill:#fff">on the same unified profiles</text>
+        <rect class="n" x="320" y="348" width="290" height="64" rx="10" style="stroke:#FF895A"/>
+        <text class="h mid" x="465" y="372">Form handler</text>
+        <text class="s mid" x="465" y="392">Apex REST + Named Credential callout</text>
         <!-- MCE -->
         <rect class="n" x="710" y="84" width="214" height="64" rx="10"/><text class="h mid" x="817" y="112">MCE Org A</text><text class="s mid" x="817" y="130">brand journeys &amp; sends</text>
         <rect class="n" x="710" y="176" width="214" height="64" rx="10"/><text class="h mid" x="817" y="204">MCE Org B</text><text class="s mid" x="817" y="222">brand journeys &amp; sends</text>
         <rect class="n" x="710" y="348" width="214" height="56" rx="10" style="stroke:#FF895A"/><text class="h mid" x="817" y="372">Web form</text><text class="s mid" x="817" y="390">brand site · CloudPage</text>
         <!-- arrows -->
-        <path class="a" marker-end="url(#m1)" d="M220 88 C 272 88, 270 165, 318 165"/>
-        <path class="a" marker-end="url(#m1)" d="M220 160 C 272 160, 270 195, 318 195"/>
-        <path class="a" marker-end="url(#m1)" d="M220 232 C 272 232, 270 225, 318 225"/>
-        <path class="a" marker-end="url(#m1)" d="M220 304 C 272 304, 270 255, 318 255"/>
-        <path class="a" marker-end="url(#m1)" d="M220 370 C 272 370, 270 285, 318 285"/>
-        <path class="a" marker-end="url(#m1)" d="M610 190 C 662 190, 660 116, 708 116"/>
-        <path class="a" marker-end="url(#m1)" d="M610 212 C 662 212, 660 200, 708 200"/>
-        <path class="ad" marker-end="url(#m1)" d="M708 226 C 660 236, 660 282, 612 282"/>
+        <path class="a" marker-end="url(#m1)" d="M220 88 C 272 88, 270 160, 318 160"/>
+        <path class="a" marker-end="url(#m1)" d="M220 160 C 272 160, 270 185, 318 185"/>
+        <path class="a" marker-end="url(#m1)" d="M220 232 C 272 232, 270 210, 318 210"/>
+        <path class="a" marker-end="url(#m1)" d="M220 304 C 272 304, 270 235, 318 235"/>
+        <path class="a" marker-end="url(#m1)" d="M220 370 C 272 370, 270 260, 318 260"/>
+        <path class="a" marker-end="url(#m1)" d="M465 272 L 465 282"/>
+        <path class="a" marker-end="url(#m1)" d="M610 180 C 662 180, 660 116, 708 116"/>
+        <path class="a" marker-end="url(#m1)" d="M610 200 C 662 200, 660 200, 708 200"/>
+        <path class="ad" marker-end="url(#m1)" d="M708 226 C 660 232, 660 250, 612 250"/>
         <path class="a" marker-end="url(#m1)" d="M708 376 L 612 376"/>
         <path class="a" marker-end="url(#m1)" d="M320 396 L 222 396" style="stroke:#FF895A"/>
         <!-- badges -->
-        <g class="b"><circle cx="270" cy="230" r="11"/><text x="270" y="234">1</text></g>
-        <g class="b"><circle cx="660" cy="152" r="11"/><text x="660" y="156">2</text></g>
-        <g class="b"><circle cx="660" cy="258" r="11"/><text x="660" y="262">3</text></g>
-        <g class="b"><circle cx="660" cy="376" r="11"/><text x="660" y="380">4</text></g>
-        <g class="b"><circle cx="271" cy="396" r="11"/><text x="271" y="400">5</text></g>
+        <g class="b"><circle cx="270" cy="221" r="11"/><text x="270" y="225">1</text></g>
+        <g class="b"><circle cx="344" cy="310" r="11" style="fill:#1D2230"/><text x="344" y="314">2</text></g>
+        <g class="b"><circle cx="660" cy="148" r="11"/><text x="660" y="152">3</text></g>
+        <g class="b"><circle cx="660" cy="240" r="11"/><text x="660" y="244">4</text></g>
+        <g class="b"><circle cx="660" cy="376" r="11"/><text x="660" y="380">5</text></g>
+        <g class="b"><circle cx="271" cy="396" r="11"/><text x="271" y="400">6</text></g>
       </svg>
       <ol class="legend">
         <li>Each BU org streams accounts, contacts and cases into Data Cloud through the CRM connector.</li>
+        <li>A Marketing Cloud Next org runs in the home org on the same unified profiles.</li>
         <li>Unified segments are activated from the home org to both MCE orgs.</li>
         <li>Email engagement flows back into Data Cloud, so the profile stays complete.</li>
         <li>Forms on the brand site or CloudPages post to an Apex REST handler in the home org.</li>
         <li>The handler makes a simple Apex callout that creates the lead or contact in the owning BU org.</li>
       </ol>
     </figure>
-    <div class="stack"><small>Stack</small><span class="chip">Data Cloud</span><span class="chip">Identity Resolution</span><span class="chip">CRM Connector</span><span class="chip">Marketing Cloud Engagement</span><span class="chip">MC Connect</span><span class="chip">Apex REST</span><span class="chip">Named Credentials</span></div>
+    <div class="stack"><small>Stack</small><span class="chip">Data Cloud</span><span class="chip">Identity Resolution</span><span class="chip">CRM Connector</span><span class="chip">MC Next</span><span class="chip">Marketing Cloud Engagement</span><span class="chip">MC Connect</span><span class="chip">Apex REST</span><span class="chip">Named Credentials</span></div>
   </div>
 </section>
 
